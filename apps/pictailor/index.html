@@ -4,186 +4,1193 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-itunes-app" content="app-id=1589654548" />
-  <meta name="description" content="PicTailor creates long images from screenshots and webpages." />
-  <title>PicTailor | Goldmere</title>
+  <meta name="theme-color" content="#080B12" />
+  <meta name="description" content="PicTailor turns screenshots, screen recordings, and full web pages into crisp long images—with one-tap status bar cleaning, redaction, markup, text watermarks, and Apple device frames." />
+  <meta property="og:title" content="PicTailor — Long screenshots, finished like a studio." />
+  <meta property="og:description" content="Smart scroll stitching, two-stage Crop &amp; Tools editor, status bar cleaner, markup, watermarks, and Apple device frames. All editing tools free, no subscription." />
+  <meta property="og:image" content="/assets/og/pictailor-og.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>PicTailor — Long Screenshots &amp; Studio Editor | Goldmere</title>
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="apple-touch-icon" href="/assets/icons/pictailor.png" />
   <script src="/assets/ct.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080B12;
+      --bg-elev: #0E1320;
+      --glass: rgba(18, 24, 38, 0.72);
+      --glass-strong: rgba(22, 30, 48, 0.88);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(255, 255, 255, 0.17);
+      --text: #F4F7FB;
+      --muted: #9AA6BD;
+      --subtle: #6E7B94;
+      --crop: #7C8BFF;
+      --crop-soft: rgba(124, 139, 255, 0.16);
+      --tools: #2DD4BF;
+      --tools-soft: rgba(45, 212, 191, 0.15);
+      --gold: #F4B942;
+      --radius: 22px;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { margin: 0; padding: 0; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(920px 560px at 14% -8%, rgba(110, 123, 242, 0.22), transparent 62%),
+        radial-gradient(820px 540px at 88% 8%, rgba(45, 212, 191, 0.16), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--tools); outline-offset: 3px; border-radius: 8px; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 22px 84px;
+    }
+
+    /* ---------- Topbar ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      margin-bottom: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(12, 17, 28, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+    }
+    .back-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 160ms ease;
+      white-space: nowrap;
+    }
+    .back-brand:hover { color: var(--text); }
+    .back-brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(244, 185, 66, 0.4);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .lang-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .lang-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 8px 28px 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select:hover { border-color: var(--border-hi); }
+    .lang-select option { background: #101624; color: #F4F7FB; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #F4F7FB 0%, #DCE6F7 100%);
+      color: #09101D;
+      box-shadow: 0 10px 28px -10px rgba(124, 139, 255, 0.55);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(45, 212, 191, 0.5); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--border-hi); background: rgba(255, 255, 255, 0.09); transform: translateY(-1px); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 68px;
+    }
+    .app-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .app-lockup img {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(124, 139, 255, 0.34);
+      background: var(--crop-soft);
+      color: #C7D0FF;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .version-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tools);
+      box-shadow: 0 0 10px var(--tools);
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 750;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(120deg, #9AA7FF 0%, #2DD4BF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-copy {
+      margin: 0 0 28px;
+      font-size: 17px;
+      line-height: 1.68;
+      color: var(--muted);
+      max-width: 540px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .trust-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-row span::before {
+      content: "✓";
+      color: var(--tools);
+      font-weight: 700;
+    }
+
+    /* Hero visual stage: 3 overlapping Direction A cards */
+    .hero-stage {
+      position: relative;
+      height: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-shot {
+      position: absolute;
+      width: 215px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0D121F;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65);
+      transition: transform 280ms ease, border-color 280ms ease;
+      cursor: zoom-in;
+    }
+    .stage-shot img { width: 100%; height: auto; display: block; }
+    .stage-shot.left {
+      transform: translateX(-124px) translateY(22px) rotate(-5deg) scale(0.89);
+      opacity: 0.86;
+      z-index: 1;
+    }
+    .stage-shot.right {
+      transform: translateX(124px) translateY(22px) rotate(5deg) scale(0.89);
+      opacity: 0.86;
+      z-index: 1;
+    }
+    .stage-shot.center {
+      width: 238px;
+      z-index: 3;
+      border-color: rgba(45, 212, 191, 0.36);
+      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(124, 139, 255, 0.2);
+    }
+    .stage-shot.left:hover { transform: translateX(-132px) translateY(10px) rotate(-3deg) scale(0.92); opacity: 1; z-index: 4; }
+    .stage-shot.right:hover { transform: translateX(132px) translateY(10px) rotate(3deg) scale(0.92); opacity: 1; z-index: 4; }
+    .stage-shot.center:hover { transform: translateY(-6px) scale(1.02); }
+
+    /* ---------- Sections ---------- */
+    .section { margin-top: 72px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tools);
+    }
+    .section h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 720;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .section-sub {
+      margin: 0;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* ---------- Interactive Two-Stage Dock Showcase ---------- */
+    .dock-panel {
+      padding: 28px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(520px 280px at 0% 0%, var(--stage-glow, rgba(124, 139, 255, 0.16)), transparent 65%),
+        var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: background 240ms ease, border-color 240ms ease;
+    }
+    .dock-panel[data-stage="tools"] { --stage-glow: rgba(45, 212, 191, 0.16); }
+
+    .dock-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stage-switch {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(7, 10, 17, 0.85);
+      gap: 6px;
+    }
+    .stage-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+    .stage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .stage-tab[data-stage="crop"] .stage-dot { background: var(--crop); }
+    .stage-tab[data-stage="tools"] .stage-dot { background: var(--tools); }
+    .stage-tab.active[data-stage="crop"] {
+      background: rgba(124, 139, 255, 0.22);
+      color: #E2E6FF;
+      box-shadow: inset 0 0 0 1px rgba(124, 139, 255, 0.45);
+    }
+    .stage-tab.active[data-stage="tools"] {
+      background: rgba(45, 212, 191, 0.2);
+      color: #D2FFF8;
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.45);
+    }
+    .dock-caption {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .tool-card {
+      padding: 18px 18px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(10, 14, 24, 0.72);
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .tool-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .tool-card.is-new { border-color: rgba(45, 212, 191, 0.32); }
+    .tool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tool-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .new-tag {
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--tools-soft);
+      color: var(--tools);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    .tool-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    /* ---------- 7-Shot Studio Gallery ---------- */
+    .gallery-rail {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(190px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+    .gallery-item {
+      margin: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0D121F;
+      scroll-snap-align: start;
+      cursor: zoom-in;
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 139, 255, 0.45);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .gallery-item img { width: 100%; height: auto; display: block; }
+
+    /* ---------- Bento Features ---------- */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .bento-card {
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--glass);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bento-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      margin-bottom: 4px;
+      background: rgba(124, 139, 255, 0.14);
+      border: 1px solid rgba(124, 139, 255, 0.28);
+      color: #C7D0FF;
+    }
+    .bento-card.teal .bento-icon {
+      background: var(--tools-soft);
+      border-color: rgba(45, 212, 191, 0.3);
+      color: var(--tools);
+    }
+    .bento-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .bento-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    /* ---------- Pricing Strip ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .price-card {
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--glass);
+    }
+    .price-card.plus {
+      border-color: rgba(244, 185, 66, 0.32);
+      background:
+        radial-gradient(380px 200px at 100% 0%, rgba(244, 185, 66, 0.12), transparent 65%),
+        var(--glass);
+    }
+    .price-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tools);
+      margin-bottom: 8px;
+    }
+    .price-card.plus .price-tag { color: var(--gold); }
+    .price-card h3 { margin: 0 0 12px; font-size: 21px; }
+    .price-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .price-card li::before {
+      content: "• ";
+      color: var(--tools);
+      font-weight: 700;
+    }
+    .price-card.plus li::before { color: var(--gold); }
+
+    /* ---------- Guides ---------- */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .guide-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      font-size: 15px;
+      font-weight: 600;
+      transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+    }
+    .guide-link:hover {
+      border-color: rgba(45, 212, 191, 0.42);
+      background: var(--glass-strong);
+      transform: translateY(-1px);
+    }
+    .guide-link span { color: var(--tools); font-size: 13.5px; white-space: nowrap; }
+
+    /* ---------- Legal Bar & Footer ---------- */
+    .legal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      margin-top: 56px;
+      padding: 20px 24px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+    }
+    .legal-bar strong { font-size: 15px; }
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .legal-links a:hover { color: var(--text); }
+
+    footer {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--subtle);
+    }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(5, 8, 14, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 88vh;
+      max-width: min(92vw, 460px);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.85);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(18, 24, 38, 0.85);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; }
+      .hero-stage { height: 420px; }
+      .tool-grid, .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px 16px 64px; }
+      .topbar { padding: 10px 12px; margin-bottom: 30px; }
+      .topbar .btn-sm { display: none; }
+      .hero-stage { height: 360px; }
+      .stage-shot { width: 168px; }
+      .stage-shot.center { width: 186px; }
+      .stage-shot.left { transform: translateX(-86px) translateY(18px) rotate(-5deg) scale(0.88); }
+      .stage-shot.right { transform: translateX(86px) translateY(18px) rotate(5deg) scale(0.88); }
+      .tool-grid, .bento, .pricing-grid, .guide-grid { grid-template-columns: 1fr; }
+      .dock-panel { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <a class="back-link" href="/">← Back to developer website</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="back-brand" href="/"><img src="/assets/logo.svg" alt="" /><span id="back-label">← Goldmere</span></a>
+      <div class="topbar-right">
+        <span class="lang-wrap">
+          <select class="lang-select" id="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="zh-hans">简体中文</option>
+            <option value="zh-hant">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="pt-BR">Português (BR)</option>
+            <option value="es">Español</option>
+          </select>
+        </span>
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/apple-store/id1589654548?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+          <span>App Store</span>
+        </a>
+      </div>
+    </header>
 
     <section class="hero">
-      <span class="eyebrow">App Overview</span>
-      <h1>PicTailor</h1>
-      <p id="hero-copy">PicTailor helps you stitch screenshots, crop long images, capture webpage snapshots, and export clean results from your iPhone. Choose your preferred language below.</p>
-      <div class="app-actions"><a class="btn" href="https://apps.apple.com/app/apple-store/id1589654548?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>App Store</a></div>
-      <div class="meta-row" id="language-switcher">
-        <button class="pill active" type="button" data-lang="en">English</button>
-        <button class="pill" type="button" data-lang="zh-hans">简体中文</button>
-        <button class="pill" type="button" data-lang="zh-hant">繁體中文</button>
-        <button class="pill" type="button" data-lang="ja">日本語</button>
-        <button class="pill" type="button" data-lang="de">Deutsch</button>
-        <button class="pill" type="button" data-lang="ko">한국어</button>
-        <button class="pill" type="button" data-lang="fr">Français</button>
-        <button class="pill" type="button" data-lang="pt-BR">Português (Brasil)</button>
-        <button class="pill" type="button" data-lang="es">Español</button>
+      <div>
+        <div class="app-lockup">
+          <img src="/assets/icons/pictailor.png" alt="PicTailor icon" />
+          <span class="version-badge" id="hero-badge">v1.6 · iPhone &amp; iPad</span>
+        </div>
+        <h1 id="hero-title">Long screenshots,<br /><span class="accent">finished like a studio.</span></h1>
+        <p class="hero-copy" id="hero-copy">Stitch overlapping screenshots, screen recordings, or full Safari pages into one crisp long image—then clean status bars, crop, redact, mark up, add watermarks, and frame in Apple devices.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id1589654548?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+            <span id="cta-primary">Download on the App Store</span>
+          </a>
+          <a class="btn btn-ghost" href="#editor" id="cta-secondary">Explore v1.6 Editor</a>
+        </div>
+        <div class="trust-row" id="trust-row">
+          <span>All editing tools free</span>
+          <span>No account required</span>
+          <span>One-time Plus, no subscription</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="PicTailor interface preview">
+        <div class="stage-shot left" data-shot-key="01-smart-stitch"><img src="/assets/screenshots/pictailor/en/01-smart-stitch.jpg" alt="Smart scroll stitching" /></div>
+        <div class="stage-shot right" data-shot-key="02-crop-clean"><img src="/assets/screenshots/pictailor/en/02-crop-clean.jpg" alt="Crop and clean status bar" /></div>
+        <div class="stage-shot center" data-shot-key="04-apple-frame"><img src="/assets/screenshots/pictailor/en/04-apple-frame.jpg" alt="Apple device frame and watermark" /></div>
       </div>
     </section>
 
-    <section class="card">
-      <h2 class="section-title" id="links-title">Public Links</h2>
-      <div class="links">
-        <a id="support-link" href="/pictailor-support.html?lang=en"><strong class="link-label">Support</strong><span>Open</span></a>
-        <a id="privacy-link" href="/pictailor-privacy.html?lang=en"><strong class="link-label">Privacy Policy</strong><span>Open</span></a>
-        <a id="terms-link" href="/pictailor-terms.html?lang=en"><strong class="link-label">Terms of Service</strong><span>Open</span></a>
+    <section class="section" id="editor">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="dock-kicker">NEW IN 1.6</span>
+          <h2 id="dock-title">Two-stage floating editor. Zero clutter.</h2>
+        </div>
+        <p class="section-sub" id="dock-sub">Switch between Crop and Tools in a single tap from the floating dark-glass dock—6 focused tools per stage, full-screen canvas, and full Undo &amp; Redo.</p>
+      </div>
+
+      <div class="dock-panel" id="dock-panel" data-stage="crop">
+        <div class="dock-bar">
+          <div class="stage-switch" role="tablist" aria-label="Editor stages">
+            <button class="stage-tab active" type="button" role="tab" aria-selected="true" data-stage="crop">
+              <span class="stage-dot"></span><span id="tab-crop-label">Crop · 6 Tools</span>
+            </button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="tools">
+              <span class="stage-dot"></span><span id="tab-tools-label">Tools · 6 Tools</span>
+            </button>
+          </div>
+          <p class="dock-caption" id="dock-caption">Shape your stitch first—trim seams, delete middle segments, and clean status bars.</p>
+        </div>
+        <div class="tool-grid" id="tool-grid"></div>
       </div>
     </section>
 
-    <section class="card">
-      <h2 class="section-title">Guides · 教程</h2>
-      <div class="links">
-        <a href="/apps/pictailor/guides/chat-long-screenshot.html"><strong class="link-label">Screenshot a whole chat conversation</strong><span>Open</span></a>
-        <a href="/apps/pictailor/guides/full-page-web-screenshot.html"><strong class="link-label">Full-page screenshot of a website</strong><span>Open</span></a>
-        <a href="/apps/pictailor/guides/screen-recording-to-long-image.html"><strong class="link-label">Screen recording to long screenshot</strong><span>Open</span></a>
-        <a href="/apps/pictailor/guides/chat-long-screenshot.zh-hans.html"><strong class="link-label">聊天记录截成一张长图</strong><span>打开</span></a>
-        <a href="/apps/pictailor/guides/full-page-web-screenshot.zh-hans.html"><strong class="link-label">截取整个网页的长截图</strong><span>打开</span></a>
-        <a href="/apps/pictailor/guides/screen-recording-to-long-image.zh-hans.html"><strong class="link-label">录屏转成一张长截图</strong><span>打开</span></a>
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="gallery-kicker">SCREENSHOTS</span>
+          <h2 id="gallery-title">Built for every step of the workflow</h2>
+        </div>
+        <p class="section-sub" id="gallery-sub">Tap any screenshot to inspect full-size.</p>
+      </div>
+      <div class="gallery-rail" id="gallery-rail">
+        <figure class="gallery-item" data-shot-key="01-smart-stitch"><img src="/assets/screenshots/pictailor/en/01-smart-stitch.jpg" alt="Smart Stitch" loading="lazy" /></figure>
+        <figure class="gallery-item" data-shot-key="02-crop-clean"><img src="/assets/screenshots/pictailor/en/02-crop-clean.jpg" alt="Crop &amp; Clean" loading="lazy" /></figure>
+        <figure class="gallery-item" data-shot-key="03-annotate"><img src="/assets/screenshots/pictailor/en/03-annotate.jpg" alt="Redact &amp; Annotate" loading="lazy" /></figure>
+        <figure class="gallery-item" data-shot-key="04-apple-frame"><img src="/assets/screenshots/pictailor/en/04-apple-frame.jpg" alt="Apple Device Frame &amp; Watermark" loading="lazy" /></figure>
+        <figure class="gallery-item" data-shot-key="05-scroll-capture"><img src="/assets/screenshots/pictailor/en/05-scroll-capture.jpg" alt="Screen Recording to Long Image" loading="lazy" /></figure>
+        <figure class="gallery-item" data-shot-key="06-web-snapshot"><img src="/assets/screenshots/pictailor/en/06-web-snapshot.jpg" alt="Full-Page Web Snapshot" loading="lazy" /></figure>
+        <figure class="gallery-item" data-shot-key="07-flexible-export"><img src="/assets/screenshots/pictailor/en/07-flexible-export.jpg" alt="Flexible Lossless Export" loading="lazy" /></figure>
       </div>
     </section>
 
-    <section class="notice" id="contact-notice">
-      Developer / Support contact:
-      <a href="mailto:support@goldmere.app">support@goldmere.app</a>.
-      Please include your device model, iOS version, the steps you tried, and screenshots if available.
+    <section class="section" id="features">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="features-kicker">CAPABILITIES</span>
+          <h2 id="features-title">Everything you need, nothing in the way</h2>
+        </div>
+      </div>
+      <div class="bento" id="bento-grid"></div>
     </section>
 
-    <footer>© 2026 Goldmere</footer>
-  </main>
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="pricing-kicker">SIMPLE &amp; FAIR</span>
+          <h2 id="pricing-title">Free to edit. One-time Plus.</h2>
+        </div>
+      </div>
+      <div class="pricing-grid" id="pricing-grid"></div>
+    </section>
+
+    <section class="section" id="guides">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">GUIDES · 教程</span>
+          <h2 id="guides-title">Step-by-step tutorials</h2>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-link" href="/apps/pictailor/guides/chat-long-screenshot.html"><strong>Screenshot a whole chat conversation</strong><span>Read →</span></a>
+        <a class="guide-link" href="/apps/pictailor/guides/full-page-web-screenshot.html"><strong>Full-page screenshot of a website</strong><span>Read →</span></a>
+        <a class="guide-link" href="/apps/pictailor/guides/screen-recording-to-long-image.html"><strong>Screen recording to long screenshot</strong><span>Read →</span></a>
+        <a class="guide-link" href="/apps/pictailor/guides/chat-long-screenshot.zh-hans.html"><strong>聊天记录截成一张长图</strong><span>查看 →</span></a>
+        <a class="guide-link" href="/apps/pictailor/guides/full-page-web-screenshot.zh-hans.html"><strong>截取整个网页的长截图</strong><span>查看 →</span></a>
+        <a class="guide-link" href="/apps/pictailor/guides/screen-recording-to-long-image.zh-hans.html"><strong>录屏转成一张长截图</strong><span>查看 →</span></a>
+      </div>
+    </section>
+
+    <section class="legal-bar">
+      <strong id="legal-title">Support &amp; Legal</strong>
+      <div class="legal-links">
+        <a id="support-link" href="/pictailor-support.html?lang=en">Support</a>
+        <a id="privacy-link" href="/pictailor-privacy.html?lang=en">Privacy Policy</a>
+        <a id="terms-link" href="/pictailor-terms.html?lang=en">Terms of Service</a>
+        <a href="mailto:support@goldmere.app">support@goldmere.app</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Goldmere</span>
+      <span id="footer-note">Designed for iPhone &amp; iPad</span>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
   <script>
-    const SUPPORTED_LANGUAGES = ["en", "zh-hans", "zh-hant", "ja", "de", "ko", "fr", "pt-BR", "es"];
-    const contentByLanguage = {
-      en: {
-        hero: "PicTailor helps you stitch screenshots, crop long images, capture webpage snapshots, and export clean results from your iPhone. Choose your preferred language below.",
-        title: "Public Links",
-        contact: "Developer / Support contact: <a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>. Please include your device model, iOS version, the steps you tried, and screenshots if available.",
-        support: { label: "Support", action: "Open", href: "/pictailor-support.html?lang=en" },
-        privacy: { label: "Privacy Policy", action: "Open", href: "/pictailor-privacy.html?lang=en" },
-        terms: { label: "Terms of Service", action: "Open", href: "/pictailor-terms.html?lang=en" }
-      },
-      "zh-hans": {
-        hero: "PicTailor 帮助你拼接截图、裁剪长图、捕获网页长截图，并在 iPhone 上导出清爽结果。请选择下方语言。",
-        title: "公共链接",
-        contact: "开发者 / 支持联系邮箱：<a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>。请附上设备型号、iOS 版本、操作步骤，以及方便时的截图。",
-        support: { label: "支持", action: "打开", href: "/pictailor-support.html?lang=zh-hans" },
-        privacy: { label: "隐私政策", action: "打开", href: "/pictailor-privacy.html?lang=zh-hans" },
-        terms: { label: "服务条款", action: "打开", href: "/pictailor-terms.html?lang=zh-hans" }
-      },
-      "zh-hant": {
-        hero: "PicTailor 幫助你拼接截圖、裁剪長圖、擷取網頁長截圖，並在 iPhone 上匯出清爽結果。請選擇下方語言。",
-        title: "公共連結",
-        contact: "開發者 / 支援聯絡信箱：<a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>。請附上裝置型號、iOS 版本、操作步驟，若方便也可附上截圖。",
-        support: { label: "支援", action: "打開", href: "/pictailor-support.html?lang=zh-hant" },
-        privacy: { label: "隱私政策", action: "打開", href: "/pictailor-privacy.html?lang=zh-hant" },
-        terms: { label: "服務條款", action: "打開", href: "/pictailor-terms.html?lang=zh-hant" }
-      },
+    const SUPPORTED_LANGUAGES = ["en", "zh-hans", "zh-hant", "ja", "ko", "de", "fr", "pt-BR", "es"];
+
+    const EN_BASE = {
+      shotLocale: "en",
+      back: "← Goldmere",
+      badge: "v1.6 · iPhone & iPad",
+      titleHtml: 'Long screenshots,<br /><span class="accent">finished like a studio.</span>',
+      hero: "Stitch overlapping screenshots, screen recordings, or full Safari pages into one crisp long image—then clean status bars, crop, redact, mark up, add watermarks, and frame in Apple devices.",
+      ctaPrimary: "Download on the App Store",
+      ctaSecondary: "Explore v1.6 Editor",
+      trust: ["All editing tools free", "No account required", "One-time Plus, no subscription"],
+      dockKicker: "NEW IN 1.6",
+      dockTitle: "Two-stage floating editor. Zero clutter.",
+      dockSub: "Switch between Crop and Tools in a single tap from the floating dark-glass dock—6 focused tools per stage, full-screen canvas, and full Undo & Redo.",
+      tabCrop: "Crop · 6 Tools",
+      tabTools: "Tools · 6 Tools",
+      cropCaption: "Shape your stitch first—fine-tune seams, delete middle sections, and clean status bars.",
+      toolsCaption: "Finish for sharing—redact, annotate, frame in Apple hardware, and watermark cleanly.",
+      cropTools: [
+        { name: "Axial Crop", desc: "Adjust vertical or horizontal seams between stitched frames with pixel precision." },
+        { name: "Edge Crop", desc: "Trim outer top, bottom, left, and right margins cleanly." },
+        { name: "Single Crop", desc: "Fine-tune any individual screenshot inside a multi-shot stitch." },
+        { name: "Remove Section", desc: "Cut out ads or unwanted messages in the middle—the rest joins automatically." },
+        { name: "Split Image", desc: "Split an extra-tall image into neat parts ready for carousels or slides." },
+        { name: "Clean", isNew: true, desc: "One-tap removal of Status Bar and Scrollbar (Dynamic Island, notch, iPad) with hold-to-compare." }
+      ],
+      editTools: [
+        { name: "Redact", desc: "8 privacy styles including pixel mosaic, blur, honeycomb, and smart background-matching fill." },
+        { name: "Draw", desc: "10 shapes—freehand, curved arrows, lines, rectangles, and ovals—repositionable after drawing." },
+        { name: "Text", desc: "Plain, Outline, and Filled captions in 9 colors with free drag, scale, and rotation." },
+        { name: "Border", desc: "Outer borders, inner dividers, and rounded corners (0–100) with 18 colors and transparent PNG." },
+        { name: "Apple Frame", isNew: true, desc: "iPhone & iPad mockups, 4 metallic finishes, portrait/landscape, gradients, and seamless tall framing." },
+        { name: "Watermark", isNew: true, desc: "Single or tiled text watermarks, 9-point placement, size/spacing/rotation/opacity—clipped inside frames." }
+      ],
+      galleryKicker: "SCREENSHOTS",
+      galleryTitle: "Built for every step of the workflow",
+      gallerySub: "Tap any screenshot to inspect full-size.",
+      featuresKicker: "CAPABILITIES",
+      featuresTitle: "Everything you need, nothing in the way",
+      features: [
+        { icon: "⧉", title: "Smart Scroll Stitching", desc: "Select overlapping chat or article screenshots and PicTailor detects the seam automatically—supporting both vertical and horizontal layouts." },
+        { icon: "●", teal: true, title: "Screen Recording & Safari Web", desc: "Convert a scrolling screen recording into one tall image, or capture a full webpage straight from Safari's share extension." },
+        { icon: "✦", teal: true, title: "One-Tap Status Bar Cleaner", desc: "Clean top status bars and side scrollbars on light or dark themes without touching your content. Press and hold to compare." },
+        { icon: "✎", title: "Privacy Redact & Markup", desc: "Hide names, avatars, and sensitive figures with 8 redaction styles, then highlight key points with arrows, shapes, and text." },
+        { icon: "▣", teal: true, title: "Apple Device Frames & Borders", desc: "Present screenshots inside iPhone or iPad hardware with 4 metallic colors, gradients, or alpha-preserving PNG—even for ultra-tall stitches." },
+        { icon: "©", title: "Text Watermark & Lossless Export", desc: "Stamp single or tiled watermarks and export at original resolution to Photos, Files, or any app via the iOS share sheet." }
+      ],
+      pricingKicker: "SIMPLE & FAIR",
+      pricingTitle: "Free to edit. One-time Plus.",
+      freeTag: "FREE FOREVER",
+      freeTitle: "PicTailor",
+      freeItems: [
+        "Unlimited photo & screenshot stitching",
+        "All 12 editing tools free (Clean, Redact, Draw, Text, Border, Frame, Watermark)",
+        "Full-page Safari web snapshot & high-resolution export",
+        "3 free screen recording conversions per day (+1 via optional rewarded video)"
+      ],
+      plusTag: "ONE-TIME PURCHASE · NO SUBSCRIPTION",
+      plusTitle: "PicTailor Plus",
+      plusItems: [
+        "Unlimited screen recording to long screenshot exports",
+        "Remove ads permanently across the entire app",
+        "Pay once with your Apple ID—never auto-renews, restorable anytime"
+      ],
+      guidesTitle: "Step-by-step tutorials",
+      legalTitle: "Support & Legal",
+      support: "Support",
+      privacy: "Privacy Policy",
+      terms: "Terms of Service",
+      footerNote: "Designed for iPhone & iPad"
+    };
+
+    const ZH_HANS = {
+      shotLocale: "zh-hans",
+      back: "← 返回 Goldmere",
+      badge: "v1.6 · 支持 iPhone 与 iPad",
+      titleHtml: '长截图拼接，<br /><span class="accent">专业修图一步到位。</span>',
+      hero: "将重叠截图、屏幕录制或整页 Safari 网页快速整理成一张清晰长图——一键清理状态栏与滚动条、自由裁切删段、打码标注、文字水印与 Apple 设备套壳，全部免费使用。",
+      ctaPrimary: "前往 App Store 下载",
+      ctaSecondary: "了解 v1.6 新编辑器",
+      trust: ["全部 12 项编辑工具免费", "无需注册账号", "Plus 一次性买断 · 无订阅"],
+      dockKicker: "v1.6 全新升级",
+      dockTitle: "两阶段悬浮暗玻璃编辑器，零干扰。",
+      dockSub: "轻点底栏左侧阶段圆球，在「裁切」与「工具」之间一键切换；每阶段 6 工具零横滑，搭配全屏画布与全局撤销重做。",
+      tabCrop: "裁切阶段 · 6 工具",
+      tabTools: "工具阶段 · 6 工具",
+      cropCaption: "先整理画面结构——精调接缝、删去中间多余片段、一键清理状态栏与滚动条。",
+      toolsCaption: "再做分享美化——隐私打码、画笔文字标注、Apple 设备套壳与文字水印一次搞定。",
+      cropTools: [
+        { name: "轴向裁切", desc: "逐像素精调多张拼接图之间的竖向或横向接缝位置。" },
+        { name: "边缘裁切", desc: "快速裁去整张长图四周不需要的留白与边栏。" },
+        { name: "单图裁切", desc: "在多图拼接结果中单独微调其中任意一张截图。" },
+        { name: "中间删段", desc: "直接删掉长图中间的广告或多余对话，上下内容自动无缝接上。" },
+        { name: "长图分割", desc: "把超长图按需要切分成多段，发朋友圈、小红书或幻灯片更方便。" },
+        { name: "一键清理", isNew: true, desc: "独立开关清理顶部状态栏与右侧滚动条（适配灵动岛/刘海/iPad），按住画布对比原图。" }
+      ],
+      editTools: [
+        { name: "隐私打码", desc: "涂抹或框选敏感信息，内置马赛克、模糊、蜂窝、自动匹配背景底色等 8 种样式。" },
+        { name: "画笔标注", desc: "自由曲线、单双箭头、直线、空/实心矩形与椭圆共 10 种形态，落笔后可随时拖动。" },
+        { name: "图片加字", desc: "无底、描边、底色 3 种样式与 9 色可选，支持自由拖动、缩放与旋转。" },
+        { name: "留白边框", desc: "外框、内分隔与图片圆角 0–100 独立调节，18 色三页色板，支持透明底 PNG。" },
+        { name: "Apple 套壳", isNew: true, desc: "iPhone / iPad 机型库与 4 款金属配色解耦，支持横竖屏、精选渐变与超长图自然拉长。" },
+        { name: "文字水印", isNew: true, desc: "单行与平铺模式、九宫格定位，字号/间距/旋转/透明度实时调节，套壳时严守屏幕内。" }
+      ],
+      galleryKicker: "界面预览",
+      galleryTitle: "从拼接到成片，全流程一目了然",
+      gallerySub: "点击任意预览图可放大查看高清细节。",
+      featuresKicker: "核心能力",
+      featuresTitle: "把常用需求做到极致，不添多余负担",
+      features: [
+        { icon: "⧉", title: "智能滚动拼接", desc: "选中多张带重叠区域的聊天或文章截图，自动识别接缝减少错位与重复，支持竖向与横向拼接。" },
+        { icon: "●", teal: true, title: "录屏转长图 & Safari 网页", desc: "直接把滚动录屏转成一张高清长图，或通过 Safari 分享扩展抓取整页长网页继续编辑。" },
+        { icon: "✦", teal: true, title: "一键清理状态栏与滚动条", desc: "自动识别深浅色界面、灵动岛与刘海，干净去除顶部状态栏与右侧滚动条，低置信度不误伤正文。" },
+        { icon: "✎", title: "隐私打码与画笔标注", desc: "8 种样式快速遮住头像、姓名与金额，再用曲线箭头、框线与文字标注重点信息。" },
+        { icon: "▣", teal: true, title: "Apple 设备套壳与边框圆角", desc: "多款真机外壳搭配 4 种金属配色、渐变或透明 PNG 背景，超长图完整拉长不拉伸圆角、不裁切画面。" },
+        { icon: "©", title: "文字水印与原画无损导出", desc: "支持单行/平铺文字水印，导出保留原图分辨率，一键存至相册、文件或系统分享。" }
+      ],
+      pricingKicker: "透明定价",
+      pricingTitle: "编辑工具全免费，Plus 一次性买断",
+      freeTag: "永久免费",
+      freeTitle: "PicTailor 免费版",
+      freeItems: [
+        "普通照片与截图无限次数拼接导出",
+        "全部 12 项编辑工具免费使用（清理、打码、画笔、文字、边框、Apple 套壳、文字水印）",
+        "Safari 整页网页截图与原画无损导出",
+        "每日免费 3 次录屏转长图导出（观看可选奖励视频可 +1 次当日额度）"
+      ],
+      plusTag: "一次性买断 · 无订阅不续费",
+      plusTitle: "PicTailor Plus",
+      plusItems: [
+        "录屏转长截图不限次数导出",
+        "永久移除应用内全部广告",
+        "跟随 Apple ID 一次买断，永不自动续费，换机随时恢复购买"
+      ],
+      guidesTitle: "实用操作教程",
+      legalTitle: "支持与法律条款",
+      support: "技术支持与 FAQ",
+      privacy: "隐私政策",
+      terms: "使用条款",
+      footerNote: "专为 iPhone 与 iPad 打造"
+    };
+
+    const ZH_HANT = {
+      ...ZH_HANS,
+      shotLocale: "zh-hans",
+      back: "← 返回 Goldmere",
+      badge: "v1.6 · 支援 iPhone 與 iPad",
+      titleHtml: '長截圖拼接，<br /><span class="accent">專業修圖一步到位。</span>',
+      hero: "將重疊截圖、螢幕錄製或整頁 Safari 網頁快速整理成一張清晰長圖——一鍵清理狀態列與捲動條、自由裁剪刪段、馬賽克標註、文字浮水印與 Apple 裝置套殼，全部免費使用。",
+      ctaPrimary: "前往 App Store 下載",
+      ctaSecondary: "了解 v1.6 新編輯器",
+      trust: ["全部 12 項編輯工具免費", "無需註冊帳號", "Plus 一次性買斷 · 無訂閱"],
+      dockKicker: "v1.6 全新升級",
+      dockTitle: "兩階段懸浮暗玻璃編輯器，零干擾。",
+      dockSub: "輕點底欄左側階段圓球，在「裁剪」與「工具」之間一鍵切換；每階段 6 工具零橫滑，搭配全螢幕畫布與全域撤銷重做。",
+      tabCrop: "裁剪階段 · 6 工具",
+      tabTools: "工具階段 · 6 工具",
+      galleryKicker: "介面預覽",
+      galleryTitle: "從拼接到成片，全流程一目了然",
+      gallerySub: "點擊任意預覽圖可放大檢視高清細節。",
+      featuresKicker: "核心能力",
+      featuresTitle: "把常用需求做到極致，不添多餘負擔",
+      pricingKicker: "透明定價",
+      pricingTitle: "編輯工具全免費，Plus 一次性買斷",
+      guidesTitle: "實用操作教學",
+      legalTitle: "支援與法律條款",
+      support: "技術支援與 FAQ",
+      privacy: "隱私政策",
+      terms: "使用條款",
+      footerNote: "專為 iPhone 與 iPad 打造"
+    };
+
+    const LOCALIZED_OVERRIDES = {
       ja: {
-        hero: "PicTailor は、スクリーンショットの結合、長い画像の切り抜き、Webページのスナップショット撮影、きれいな書き出しを iPhone で行えます。下から言語を選んでください。",
-        title: "公開リンク",
-        contact: "開発者 / サポート連絡先：<a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>。機種、iOS バージョン、操作手順、可能であればスクリーンショットを添えてください。",
-        support: { label: "サポート", action: "開く", href: "/pictailor-support.html?lang=ja" },
-        privacy: { label: "プライバシーポリシー", action: "開く", href: "/pictailor-privacy.html?lang=ja" },
-        terms: { label: "利用規約", action: "開く", href: "/pictailor-terms.html?lang=ja" }
-      },
-      de: {
-        hero: "Mit PicTailor fügst du Screenshots zusammen, schneidest lange Bilder zu, erfasst Webseiten-Snapshots und exportierst saubere Ergebnisse von deinem iPhone. Wähle unten deine Sprache.",
-        title: "Öffentliche Links",
-        contact: "Entwickler / Support-Kontakt: <a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>. Bitte Gerätemodell, iOS-Version, Schritte und Screenshots angeben, falls möglich.",
-        support: { label: "Support", action: "Öffnen", href: "/pictailor-support.html?lang=de" },
-        privacy: { label: "Datenschutz", action: "Öffnen", href: "/pictailor-privacy.html?lang=de" },
-        terms: { label: "Nutzungsbedingungen", action: "Öffnen", href: "/pictailor-terms.html?lang=de" }
+        hero: "重なったスクショ・画面収録・SafariのWebページを1枚の長い画像に結合。ステータスバー消去、モザイク、注釈、文字透かし、Apple端末モックアップまで無料で完結します。",
+        ctaPrimary: "App Store でダウンロード",
+        ctaSecondary: "v1.6 エディタを見る",
+        trust: ["編集ツールはすべて無料", "アカウント不要", "買い切りPlus・サブスクなし"],
+        legalTitle: "サポート・規約",
+        support: "サポート",
+        privacy: "プライバシーポリシー",
+        terms: "利用規約"
       },
       ko: {
-        hero: "PicTailor로 스크린샷을 이어붙이고, 긴 이미지를 자르고, 웹페이지 스냅샷을 캡처해 iPhone에서 깔끔하게보낼 수 있습니다. 아래에서 언어를 선택하세요.",
-        title: "공개 링크",
-        contact: "개발자 / 지원 연락처: <a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>. 기기 모델, iOS 버전, 시도한 단계, 가능하면 스크린샷을 함께 보내 주세요.",
-        support: { label: "지원", action: "열기", href: "/pictailor-support.html?lang=ko" },
-        privacy: { label: "개인정보 처리방침", action: "열기", href: "/pictailor-privacy.html?lang=ko" },
-        terms: { label: "이용 약관", action: "열기", href: "/pictailor-terms.html?lang=ko" }
+        hero: "겹치는 스크린샷, 화면 녹화, Safari 웹페이지를 깔끔한 한 장의 긴 이미지로 이어붙이세요. 상태바 정리, 모자이크, 필기, 워터마크, Apple 기기 프레임까지 모두 무료입니다.",
+        ctaPrimary: "App Store에서 다운로드",
+        ctaSecondary: "v1.6 에디터 보기",
+        trust: ["모든 편집 도구 무료", "계정 불필요", "일회성 Plus · 구독 없음"],
+        legalTitle: "지원 및 약관",
+        support: "지원",
+        privacy: "개인정보 처리방침",
+        terms: "이용 약관"
+      },
+      de: {
+        hero: "Verbinde Screenshots, Bildschirmaufnahmen oder ganze Safari-Seiten zu einem gestochen scharfen langen Bild – mit Statusleisten-Bereinigung, Schwärzen, Markierungen, Wasserzeichen und Apple-Geräterahmen.",
+        ctaPrimary: "Im App Store laden",
+        ctaSecondary: "v1.6 Editor entdecken",
+        trust: ["Alle Bearbeitungswerkzeuge gratis", "Kein Konto nötig", "Einmaliges Plus, kein Abo"],
+        legalTitle: "Support & Rechtliches",
+        support: "Support",
+        privacy: "Datenschutz",
+        terms: "Nutzungsbedingungen"
       },
       fr: {
-        hero: "PicTailor vous aide à assembler des captures d’écran, rogner des images longues, capturer des pages web et exporter des résultats nets depuis votre iPhone. Choisissez votre langue ci-dessous.",
-        title: "Liens publics",
-        contact: "Contact développeur / assistance : <a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>. Indiquez le modèle de votre appareil, la version d’iOS, les étapes effectuées et, si possible, des captures d’écran.",
-        support: { label: "Assistance", action: "Ouvrir", href: "/pictailor-support.html?lang=fr" },
-        privacy: { label: "Politique de confidentialité", action: "Ouvrir", href: "/pictailor-privacy.html?lang=fr" },
-        terms: { label: "Conditions d’utilisation", action: "Ouvrir", href: "/pictailor-terms.html?lang=fr" }
+        hero: "Assemblez captures d’écran, enregistrements et pages Safari en une image longue nette : nettoyage barre d’état, floutage, annotations, filigrane texte et cadres d’appareils Apple.",
+        ctaPrimary: "Télécharger sur l’App Store",
+        ctaSecondary: "Découvrir l’éditeur v1.6",
+        trust: ["Tous les outils gratuits", "Sans compte", "Plus unique, sans abonnement"],
+        legalTitle: "Assistance & Mentions",
+        support: "Assistance",
+        privacy: "Confidentialité",
+        terms: "Conditions d’utilisation"
       },
       "pt-BR": {
-        hero: "O PicTailor ajuda você a unir capturas de tela, cortar imagens longas, capturar páginas web e exportar resultados nítidos no iPhone. Escolha seu idioma abaixo.",
-        title: "Links públicos",
-        contact: "Contato do desenvolvedor / suporte: <a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>. Inclua o modelo do aparelho, a versão do iOS, as etapas realizadas e, se possível, capturas de tela.",
-        support: { label: "Suporte", action: "Abrir", href: "/pictailor-support.html?lang=pt-BR" },
-        privacy: { label: "Política de privacidade", action: "Abrir", href: "/pictailor-privacy.html?lang=pt-BR" },
-        terms: { label: "Termos de serviço", action: "Abrir", href: "/pictailor-terms.html?lang=pt-BR" }
+        hero: "Junte prints, gravações de tela ou páginas do Safari em uma imagem longa e nítida — limpe a barra de status, oculte dados, anote, adicione marca d’água e molduras Apple.",
+        ctaPrimary: "Baixar na App Store",
+        ctaSecondary: "Explorar editor v1.6",
+        trust: ["Todas as ferramentas grátis", "Sem conta", "Plus único, sem assinatura"],
+        legalTitle: "Suporte e Termos",
+        support: "Suporte",
+        privacy: "Privacidade",
+        terms: "Termos de serviço"
       },
       es: {
-        hero: "PicTailor te ayuda a unir capturas de pantalla, recortar imágenes largas, capturar páginas web y exportar resultados limpios desde tu iPhone. Elige tu idioma a continuación.",
-        title: "Enlaces públicos",
-        contact: "Contacto de desarrollo / soporte: <a href=\"mailto:support@goldmere.app\">support@goldmere.app</a>. Incluye el modelo de tu dispositivo, la versión de iOS, los pasos realizados y, si es posible, capturas de pantalla.",
-        support: { label: "Soporte", action: "Abrir", href: "/pictailor-support.html?lang=es" },
-        privacy: { label: "Política de privacidad", action: "Abrir", href: "/pictailor-privacy.html?lang=es" },
-        terms: { label: "Términos de servicio", action: "Abrir", href: "/pictailor-terms.html?lang=es" }
+        hero: "Une capturas, grabaciones de pantalla o páginas de Safari en una sola imagen larga: limpia la barra de estado, oculta datos, anota, añade marca de agua y marcos de dispositivos Apple.",
+        ctaPrimary: "Descargar en App Store",
+        ctaSecondary: "Explorar editor v1.6",
+        trust: ["Todas las herramientas gratis", "Sin cuenta", "Plus único, sin suscripción"],
+        legalTitle: "Soporte y Legal",
+        support: "Soporte",
+        privacy: "Privacidad",
+        terms: "Términos de servicio"
       }
     };
 
-    const heroCopy = document.getElementById("hero-copy");
-    const linksTitle = document.getElementById("links-title");
-    const contactNotice = document.getElementById("contact-notice");
-    const supportLink = document.getElementById("support-link");
-    const privacyLink = document.getElementById("privacy-link");
-    const termsLink = document.getElementById("terms-link");
-    const languageButtons = document.querySelectorAll("#language-switcher [data-lang]");
-
-    function resolveLanguage() {
-      const params = new URLSearchParams(window.location.search);
-      const queryLanguage = params.get("lang");
-      if (SUPPORTED_LANGUAGES.includes(queryLanguage)) {
-        return queryLanguage;
-      }
-      return "en";
+    function getPack(lang) {
+      if (lang === "zh-hans") return ZH_HANS;
+      if (lang === "zh-hant") return ZH_HANT;
+      if (LOCALIZED_OVERRIDES[lang]) return { ...EN_BASE, ...LOCALIZED_OVERRIDES[lang] };
+      return EN_BASE;
     }
 
-    function updateLink(link, data) {
-      link.href = data.href;
-      link.querySelector(".link-label").textContent = data.label;
-      link.querySelector("span").textContent = data.action;
+    let currentLang = "en";
+    let currentStage = "crop";
+
+    const el = (id) => document.getElementById(id);
+
+    function renderStageTools() {
+      const pack = getPack(currentLang);
+      const list = currentStage === "crop" ? pack.cropTools : pack.editTools;
+      el("dock-panel").dataset.stage = currentStage;
+      el("dock-caption").textContent = currentStage === "crop" ? pack.cropCaption : pack.toolsCaption;
+      document.querySelectorAll(".stage-tab").forEach((tab) => {
+        const active = tab.dataset.stage === currentStage;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      el("tool-grid").innerHTML = list.map((t) => `
+        <div class="tool-card${t.isNew ? " is-new" : ""}">
+          <div class="tool-top">
+            <span class="tool-name">${t.name}</span>
+            ${t.isNew ? '<span class="new-tag">NEW</span>' : ""}
+          </div>
+          <p class="tool-desc">${t.desc}</p>
+        </div>
+      `).join("");
     }
 
-    function applyLanguage(language) {
-      const content = contentByLanguage[language];
-      heroCopy.textContent = content.hero;
-      linksTitle.textContent = content.title;
-      contactNotice.innerHTML = content.contact;
-      updateLink(supportLink, content.support);
-      updateLink(privacyLink, content.privacy);
-      updateLink(termsLink, content.terms);
+    function applyLanguage(lang) {
+      currentLang = SUPPORTED_LANGUAGES.includes(lang) ? lang : "en";
+      const pack = getPack(currentLang);
+      document.documentElement.lang = currentLang;
 
-      languageButtons.forEach((button) => {
-        button.classList.toggle("active", button.dataset.lang === language);
+      el("back-label").textContent = pack.back;
+      el("hero-badge").textContent = pack.badge;
+      el("hero-title").innerHTML = pack.titleHtml;
+      el("hero-copy").textContent = pack.hero;
+      el("cta-primary").textContent = pack.ctaPrimary;
+      el("cta-secondary").textContent = pack.ctaSecondary;
+      el("trust-row").innerHTML = pack.trust.map((t) => `<span>${t}</span>`).join("");
+
+      el("dock-kicker").textContent = pack.dockKicker;
+      el("dock-title").textContent = pack.dockTitle;
+      el("dock-sub").textContent = pack.dockSub;
+      el("tab-crop-label").textContent = pack.tabCrop;
+      el("tab-tools-label").textContent = pack.tabTools;
+      renderStageTools();
+
+      el("gallery-kicker").textContent = pack.galleryKicker;
+      el("gallery-title").textContent = pack.galleryTitle;
+      el("gallery-sub").textContent = pack.gallerySub;
+
+      document.querySelectorAll("[data-shot-key]").forEach((node) => {
+        const key = node.dataset.shotKey;
+        const img = node.querySelector("img");
+        if (img) img.src = `/assets/screenshots/pictailor/${pack.shotLocale}/${key}.jpg`;
       });
 
+      el("features-kicker").textContent = pack.featuresKicker;
+      el("features-title").textContent = pack.featuresTitle;
+      el("bento-grid").innerHTML = pack.features.map((f) => `
+        <article class="bento-card${f.teal ? " teal" : ""}">
+          <div class="bento-icon" aria-hidden="true">${f.icon}</div>
+          <h3>${f.title}</h3>
+          <p>${f.desc}</p>
+        </article>
+      `).join("");
+
+      el("pricing-kicker").textContent = pack.pricingKicker;
+      el("pricing-title").textContent = pack.pricingTitle;
+      el("pricing-grid").innerHTML = `
+        <div class="price-card">
+          <span class="price-tag">${pack.freeTag}</span>
+          <h3>${pack.freeTitle}</h3>
+          <ul>${pack.freeItems.map((i) => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="price-card plus">
+          <span class="price-tag">${pack.plusTag}</span>
+          <h3>${pack.plusTitle}</h3>
+          <ul>${pack.plusItems.map((i) => `<li>${i}</li>`).join("")}</ul>
+        </div>
+      `;
+
+      el("guides-title").textContent = pack.guidesTitle;
+      el("legal-title").textContent = pack.legalTitle;
+      el("support-link").textContent = pack.support;
+      el("support-link").href = `/pictailor-support.html?lang=${currentLang}`;
+      el("privacy-link").textContent = pack.privacy;
+      el("privacy-link").href = `/pictailor-privacy.html?lang=${currentLang}`;
+      el("terms-link").textContent = pack.terms;
+      el("terms-link").href = `/pictailor-terms.html?lang=${currentLang}`;
+      el("footer-note").textContent = pack.footerNote;
+
+      el("lang-select").value = currentLang;
       const url = new URL(window.location.href);
-      url.searchParams.set("lang", language);
+      url.searchParams.set("lang", currentLang);
       window.history.replaceState({}, "", url);
     }
 
-    languageButtons.forEach((button) => {
-      button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+    document.querySelectorAll(".stage-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        currentStage = tab.dataset.stage;
+        renderStageTools();
+      });
     });
 
-    applyLanguage(resolveLanguage());
+    el("lang-select").addEventListener("change", (e) => applyLanguage(e.target.value));
+
+    // Lightbox preview for any screenshot
+    const lightbox = el("lightbox");
+    const lightboxImg = el("lightbox-img");
+    document.querySelectorAll("[data-shot-key]").forEach((node) => {
+      node.addEventListener("click", () => {
+        const img = node.querySelector("img");
+        if (!img) return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+    const closeLightbox = () => lightbox.classList.remove("open");
+    el("lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    const initLang = new URLSearchParams(window.location.search).get("lang");
+    applyLanguage(SUPPORTED_LANGUAGES.includes(initLang) ? initLang : "en");
   </script>
 </body>
 </html>
