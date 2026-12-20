@@ -3,138 +3,1100 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Goldmere is an independent studio making small, focused iPhone apps: Click Cast, PicTailor, One Day Closer, Portrait Studio and Longview." />
-  <meta name="theme-color" content="#0f2c3f" />
-  <meta property="og:title" content="Goldmere — small, focused iPhone apps" />
-  <meta property="og:description" content="Click Cast, PicTailor, One Day Closer, Longview and Portrait Studio. Made by one developer beside a golden lake." />
+  <meta name="description" content="Goldmere is an independent studio making small, focused iPhone &amp; iPad apps: PicTailor, Click Cast, One Day Closer, Longview, and Portrait Studio." />
+  <meta name="theme-color" content="#070D14" />
+  <meta property="og:title" content="Goldmere — Small, focused iPhone &amp; iPad apps" />
+  <meta property="og:description" content="PicTailor, Click Cast, One Day Closer, Longview, and Portrait Studio. Crafted with quiet care beside a golden lake." />
   <meta property="og:image" content="/assets/og/goldmere-og.png" />
+  <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <title>Goldmere — small, focused iPhone apps</title>
+  <title>Goldmere — Small, focused iPhone &amp; iPad apps</title>
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/logo.svg" />
-  <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/ct.js" defer></script>
   <script src="/assets/video-modal.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070D14;
+      --bg-elev: #0C1520;
+      --glass: rgba(14, 24, 37, 0.72);
+      --glass-strong: rgba(18, 30, 46, 0.88);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hi: rgba(255, 255, 255, 0.17);
+      --text: #F4F6F9;
+      --muted: #98A6B8;
+      --subtle: #68788D;
+      --gold: #F4B942;
+      --gold-soft: rgba(244, 185, 66, 0.14);
+      --gold-line: rgba(244, 185, 66, 0.34);
+      --lake: #38BDF8;
+      --teal: #2DD4BF;
+      --indigo: #7C8BFF;
+      --radius: 24px;
+      --serif: "New York", "Iowan Old Style", "Songti SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { margin: 0; padding: 0; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(940px 580px at 82% -6%, rgba(244, 185, 66, 0.16), transparent 60%),
+        radial-gradient(860px 560px at 10% 12%, rgba(56, 189, 248, 0.12), transparent 62%),
+        radial-gradient(700px 480px at 50% 100%, rgba(15, 44, 63, 0.45), transparent 70%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 22px 84px;
+    }
+
+    /* ---------- Topbar ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 16px;
+      margin-bottom: 52px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(9, 17, 27, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(244, 185, 66, 0.42);
+    }
+    .brand b {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { transition: color 150ms ease; }
+    .nav-links a:hover { color: var(--text); }
+
+    .lang-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .lang-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 11px;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 7px 26px 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select:hover { border-color: var(--border-hi); }
+    .lang-select option { background: #0C1520; color: #F4F6F9; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #F6F8FB 0%, #DFE7F3 100%);
+      color: #08121D;
+      box-shadow: 0 10px 26px -12px rgba(244, 185, 66, 0.45);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 32px -10px rgba(244, 185, 66, 0.55); }
+    .btn-gold {
+      background: linear-gradient(135deg, #F7C962 0%, #E8A62E 100%);
+      color: #09131F;
+      box-shadow: 0 12px 28px -12px rgba(244, 185, 66, 0.55);
+    }
+    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 16px 34px -10px rgba(244, 185, 66, 0.65); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--border-hi); background: rgba(255, 255, 255, 0.09); transform: translateY(-1px); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: var(--gold-soft);
+      color: #FAD37C;
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 76px;
+    }
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: var(--gold-soft);
+      color: #FAD37C;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .studio-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(40px, 5.6vw, 62px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(120deg, #FBD67D 0%, #F4B942 52%, #E29727 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-copy {
+      margin: 0 0 28px;
+      max-width: 530px;
+      font-size: 17.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .principles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .principles span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .principles span::before {
+      content: "✦";
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    /* Hero Right: Golden Lake App Constellation */
+    .constellation {
+      position: relative;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-ring {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 1px dashed rgba(244, 185, 66, 0.22);
+      background: radial-gradient(circle at 50% 50%, rgba(244, 185, 66, 0.12) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 72%);
+      pointer-events: none;
+    }
+    .orbit-ring::after {
+      content: "";
+      position: absolute;
+      inset: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .lake-core {
+      position: relative;
+      z-index: 2;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(145deg, rgba(244, 185, 66, 0.48), rgba(56, 189, 248, 0.16));
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65), 0 0 48px rgba(244, 185, 66, 0.2);
+    }
+    .lake-core img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+    .orbit-app {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 13px 8px 8px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(12, 21, 33, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .orbit-app:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: var(--gold-line);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.62);
+    }
+    .orbit-app img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .orbit-app span {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .orbit-1 { top: 14px; left: 50%; transform: translateX(-50%); }
+    .orbit-1:hover { transform: translateX(-50%) translateY(-4px) scale(1.03); }
+    .orbit-2 { top: 112px; left: 4px; }
+    .orbit-3 { top: 112px; right: 4px; }
+    .orbit-4 { bottom: 30px; left: 22px; }
+    .orbit-5 { bottom: 30px; right: 16px; }
+
+    /* ---------- Sections ---------- */
+    .section { margin-top: 76px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .section-kicker {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.8vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* ---------- Flagship Spotlight Card (PicTailor) ---------- */
+    .spotlight {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: 32px;
+      margin-bottom: 20px;
+      border-radius: 28px;
+      border: 1px solid rgba(124, 139, 255, 0.28);
+      background:
+        radial-gradient(520px 320px at 0% 0%, rgba(124, 139, 255, 0.16), transparent 65%),
+        radial-gradient(460px 300px at 100% 100%, rgba(45, 212, 191, 0.14), transparent 65%),
+        var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+    .spotlight:hover { border-color: rgba(45, 212, 191, 0.42); }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 17px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      flex: none;
+    }
+    .app-cat {
+      display: inline-block;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .app-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .app-tagline {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #DCE6F7;
+    }
+    .app-desc {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      line-height: 1.66;
+      color: var(--muted);
+    }
+    .app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+    .mini-links a { transition: color 140ms ease; }
+    .mini-links a:hover { color: var(--text); }
+
+    .spotlight-visual {
+      position: relative;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .spot-shot {
+      position: absolute;
+      width: 168px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #0B101C;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
+      transition: transform 260ms ease;
+    }
+    .spot-shot img { width: 100%; height: auto; display: block; }
+    .spot-shot.back {
+      transform: translateX(-74px) translateY(14px) rotate(-6deg) scale(0.92);
+      opacity: 0.88;
+      z-index: 1;
+    }
+    .spot-shot.front {
+      transform: translateX(52px) translateY(-6px) rotate(4deg);
+      z-index: 2;
+      border-color: rgba(45, 212, 191, 0.4);
+    }
+    .spotlight:hover .spot-shot.back { transform: translateX(-82px) translateY(8px) rotate(-4deg) scale(0.94); }
+    .spotlight:hover .spot-shot.front { transform: translateX(58px) translateY(-10px) rotate(2.5deg) scale(1.02); }
+
+    /* ---------- Bento App Grid (4 Apps) ---------- */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .app-card {
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+      background: var(--glass-strong);
+    }
+    .app-card .app-icon { width: 62px; height: 62px; border-radius: 15px; }
+    .app-card .app-title { font-size: 23px; }
+    .app-card .app-cat { color: var(--gold); }
+    .app-card[data-accent="blue"] .app-cat { color: #7DD3FC; }
+    .app-card[data-accent="rose"] .app-cat { color: #FDA4AF; }
+    .app-card[data-accent="amber"] .app-cat { color: #FCD34D; }
+    .app-card[data-accent="violet"] .app-cat { color: #C4B5FD; }
+
+    /* ---------- Story & Contact ---------- */
+    .story-panel {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: clamp(28px, 4.5vw, 44px);
+      border-radius: 28px;
+      border: 1px solid var(--gold-line);
+      background:
+        radial-gradient(460px 260px at 0% 100%, rgba(244, 185, 66, 0.14), transparent 65%),
+        radial-gradient(420px 240px at 100% 0%, rgba(56, 189, 248, 0.1), transparent 65%),
+        rgba(12, 22, 34, 0.82);
+    }
+    .story-panel h2 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.6vw, 34px);
+      font-weight: 600;
+    }
+    .story-panel p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .contact-box {
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(7, 13, 20, 0.62);
+    }
+    .contact-label {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .contact-mail {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.8vw, 25px);
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .contact-mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+    .social-pill:hover {
+      color: var(--text);
+      border-color: var(--gold-line);
+      background: var(--gold-soft);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--subtle);
+    }
+
+    /* ---------- Video Modal (compatible with /assets/video-modal.js) ---------- */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .video-modal.open { display: flex; }
+    .video-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 10, 16, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .video-modal-dialog {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 960px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #08131C;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+    }
+    .video-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      color: #F4F6F9;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .video-modal-close {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #F4F6F9;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .video-modal-stage { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .video-modal-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 940px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; margin-bottom: 60px; }
+      .constellation { height: 340px; }
+      .spotlight { grid-template-columns: 1fr; padding: 26px; }
+      .spotlight-visual { height: 270px; }
+      .story-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .app-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px 16px 64px; }
+      .topbar { padding: 10px 12px; margin-bottom: 32px; }
+      .nav-links { display: none; }
+      .constellation { height: 290px; }
+      .orbit-ring { width: 250px; height: 250px; }
+      .lake-core { width: 106px; height: 106px; }
+      .orbit-app { padding: 6px 10px 6px 6px; border-radius: 14px; gap: 7px; }
+      .orbit-app img { width: 30px; height: 30px; border-radius: 8px; }
+      .orbit-app span { font-size: 12px; }
+      .orbit-1 { top: 6px; }
+      .orbit-2 { top: 96px; left: 0; }
+      .orbit-3 { top: 96px; right: 0; }
+      .orbit-4 { bottom: 16px; left: 8px; }
+      .orbit-5 { bottom: 16px; right: 8px; }
+      .spot-shot { width: 140px; }
+      .spot-shot.back { transform: translateX(-56px) translateY(12px) rotate(-6deg) scale(0.92); }
+      .spot-shot.front { transform: translateX(40px) translateY(-6px) rotate(4deg); }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <header class="site-nav">
-      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" /><b>Goldmere</b></a>
-      <nav><a href="#apps">Apps</a><a href="#contact">Contact</a></nav>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="Goldmere logo" /><b>Goldmere</b></a>
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#apps" id="nav-apps">Apps</a>
+          <a href="#story" id="nav-story">Story</a>
+          <a href="#contact" id="nav-contact">Contact</a>
+        </nav>
+        <span class="lang-wrap">
+          <select class="lang-select" id="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="zh-hans">简体中文</option>
+          </select>
+        </span>
+      </div>
     </header>
 
-    <section class="home-hero">
+    <section class="hero">
       <div>
-        <span class="eyebrow">Independent iOS studio</span>
-        <h1>Small apps,<br /><em>made with care.</em></h1>
-        <p>Goldmere makes simple, focused iPhone apps that each solve one everyday problem well — no accounts, no clutter, just the thing you opened the app for.</p>
-        <div class="socials" aria-label="Goldmere on social media">
-          <a class="pill" href="https://www.youtube.com/@goldmereapps" rel="me noopener" target="_blank">YouTube</a>
-          <a class="pill" href="https://x.com/goldmereapps" rel="me noopener" target="_blank">X</a>
-          <a class="pill" href="https://www.instagram.com/goldmereapps/" rel="me noopener" target="_blank">Instagram</a>
-          <a class="pill" href="https://www.threads.com/@goldmereapps" rel="me noopener" target="_blank">Threads</a>
-          <a class="pill" href="https://www.facebook.com/goldmereapps" rel="me noopener" target="_blank">Facebook</a>
-          <a class="pill" href="https://www.reddit.com/user/goldmereapps/" rel="me noopener" target="_blank">Reddit</a>
+        <span class="studio-badge" id="hero-badge">Independent iOS Studio · 5 Apps</span>
+        <h1 id="hero-title">Small apps,<br /><em>made with care.</em></h1>
+        <p class="hero-copy" id="hero-copy">Goldmere builds focused iPhone &amp; iPad apps that each solve one everyday problem well — no accounts, no clutter, just the tool you opened the app for.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#apps" id="cta-explore">Explore our apps</a>
+          <a class="btn btn-ghost" href="/apps/pictailor/" id="cta-featured">See PicTailor v1.6 →</a>
+        </div>
+        <div class="principles" id="principles">
+          <span>No accounts required</span>
+          <span>Privacy on-device</span>
+          <span>Calm, focused design</span>
         </div>
       </div>
-      <img class="lake" src="/assets/logo.svg" alt="Goldmere logo: a golden sun setting over a lake" />
+
+      <div class="constellation" aria-label="Goldmere app collection">
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <div class="lake-core">
+          <img src="/assets/logo.svg" alt="Goldmere emblem: a golden sun setting over a lake" />
+        </div>
+        <a class="orbit-app orbit-1" href="/apps/pictailor/"><img src="/assets/icons/pictailor.png" alt="" /><span>PicTailor</span></a>
+        <a class="orbit-app orbit-2" href="/apps/click-cast/"><img src="/assets/icons/click-cast.png" alt="" /><span>Click Cast</span></a>
+        <a class="orbit-app orbit-3" href="/apps/longview/"><img src="/assets/icons/longview.png" alt="" /><span>Longview</span></a>
+        <a class="orbit-app orbit-4" href="/apps/one-day-closer/"><img src="/assets/icons/one-day-closer.png" alt="" /><span>One Day Closer</span></a>
+        <a class="orbit-app orbit-5" href="/apps/portrait-studio/"><img src="/assets/icons/portrait-studio.png" alt="" /><span>Portrait Studio</span></a>
+      </div>
     </section>
 
-    <section id="apps">
+    <section class="section" id="apps">
       <div class="section-head">
-        <h2>Our apps</h2>
-        <p>For iPhone</p>
+        <div>
+          <span class="section-kicker" id="apps-kicker">APP COLLECTION</span>
+          <h2 id="apps-title">Crafted for iPhone &amp; iPad</h2>
+        </div>
+        <p class="section-sub" id="apps-sub">Five focused tools, each built to stay out of your way.</p>
       </div>
 
-      <div class="app-list">
-        <article class="app">
-          <img class="app-icon" src="/assets/icons/click-cast.png" alt="Click Cast app icon" />
+      <!-- Featured Spotlight: PicTailor v1.6 -->
+      <article class="spotlight">
+        <div>
+          <div class="app-head">
+            <img class="app-icon" src="/assets/icons/pictailor.png" alt="PicTailor app icon" />
+            <div>
+              <span class="app-cat" id="pt-cat">FEATURED · NEW v1.6</span>
+              <h3 class="app-title">PicTailor</h3>
+            </div>
+          </div>
+          <p class="app-tagline" id="pt-tagline">Long screenshots, finished like a studio.</p>
+          <p class="app-desc" id="pt-desc">Stitch overlapping screenshots, screen recordings, or full Safari pages into one crisp long image. Clean status bars, crop &amp; remove sections, redact, draw, add text watermarks, and frame in Apple devices — all editing tools free, no subscription.</p>
+          <div class="app-actions">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id1589654548?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+              <span>App Store</span>
+            </a>
+            <a class="btn btn-ghost" href="/apps/pictailor/" id="pt-more">Explore PicTailor →</a>
+          </div>
+          <div class="mini-links">
+            <a href="/pictailor-support.html" data-i18n="support">Support</a>
+            <a href="/pictailor-privacy.html" data-i18n="privacy">Privacy</a>
+            <a href="/pictailor-terms.html" data-i18n="terms">Terms</a>
+          </div>
+        </div>
+
+        <a class="spotlight-visual" href="/apps/pictailor/" id="pt-visual-link" aria-label="View PicTailor v1.6">
+          <div class="spot-shot back"><img id="pt-shot-1" src="/assets/screenshots/pictailor/en/01-smart-stitch.jpg" alt="PicTailor smart scroll stitching" /></div>
+          <div class="spot-shot front"><img id="pt-shot-2" src="/assets/screenshots/pictailor/en/04-apple-frame.jpg" alt="PicTailor Apple device frame and watermark" /></div>
+        </a>
+      </article>
+
+      <!-- 2x2 Bento Grid -->
+      <div class="app-grid">
+        <article class="app-card" data-accent="blue">
           <div>
-            <h3>Click Cast</h3>
-            <p class="tagline">Your iPhone is the TV remote.</p>
-            <p class="desc">Control Sony and LG smart TVs over Wi-Fi. Discover your TV automatically, pair once, then navigate, type, adjust volume and cast photos or videos — no physical remote needed.</p>
+            <div class="app-head">
+              <img class="app-icon" src="/assets/icons/click-cast.png" alt="Click Cast app icon" />
+              <div>
+                <span class="app-cat" id="cc-cat">UTILITIES · SMART TV</span>
+                <h3 class="app-title">Click Cast</h3>
+              </div>
+            </div>
+            <p class="app-tagline" id="cc-tagline">Your iPhone is the TV remote.</p>
+            <p class="app-desc" id="cc-desc">Control Sony and LG smart TVs over Wi-Fi. Discover your TV automatically, pair once, then navigate, type, adjust volume and cast photos or videos — no physical remote needed.</p>
+          </div>
+          <div>
             <div class="app-actions">
-              <a class="btn" href="https://apps.apple.com/app/apple-store/id6478473524?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>App Store</a>
-              <a class="btn ghost" href="/apps/click-cast/">Learn more</a>
-              <span class="mini-links"><a href="/click-cast-support.html">Support</a><a href="/click-cast-privacy.html">Privacy</a><a href="/click-cast-terms.html">Terms</a></span>
+              <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6478473524?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+                <span>App Store</span>
+              </a>
+              <a class="btn btn-ghost" href="/apps/click-cast/" data-i18n="learnMore">Learn more</a>
+            </div>
+            <div class="mini-links">
+              <a href="/click-cast-support.html" data-i18n="support">Support</a>
+              <a href="/click-cast-privacy.html" data-i18n="privacy">Privacy</a>
+              <a href="/click-cast-terms.html" data-i18n="terms">Terms</a>
             </div>
           </div>
         </article>
 
-        <article class="app">
-          <img class="app-icon" src="/assets/icons/pictailor.png" alt="PicTailor app icon" />
+        <article class="app-card" data-accent="amber">
           <div>
-            <h3>PicTailor</h3>
-            <p class="tagline">Long screenshots, finished like a studio.</p>
-            <p class="desc">Stitch overlapping screenshots, screen recordings, or full Safari pages into one crisp long image. Clean status bars, crop &amp; remove sections, redact, draw, add text watermarks, and frame in Apple devices — all editing tools free, no subscription.</p>
+            <div class="app-head">
+              <img class="app-icon" src="/assets/icons/one-day-closer.png" alt="One Day Closer app icon" />
+              <div>
+                <span class="app-cat" id="odc-cat">LIFESTYLE · COUNTDOWN</span>
+                <h3 class="app-title">One Day Closer</h3>
+              </div>
+            </div>
+            <p class="app-tagline" id="odc-tagline">Your days until retirement.</p>
+            <p class="app-desc" id="odc-desc">Opens to a full-screen landscape and how long until you retire. Count workdays only, set a gentle daily reminder, keep it on your Home Screen with photo widgets, and optionally back up your date to iCloud. Your photos stay on your device.</p>
+          </div>
+          <div>
             <div class="app-actions">
-              <a class="btn" href="https://apps.apple.com/app/apple-store/id1589654548?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>App Store</a>
-              <a class="btn ghost" href="/apps/pictailor/">Learn more</a>
-              <span class="mini-links"><a href="/pictailor-support.html">Support</a><a href="/pictailor-privacy.html">Privacy</a><a href="/pictailor-terms.html">Terms</a></span>
+              <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6797477945?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+                <span>App Store</span>
+              </a>
+              <a class="btn btn-ghost" href="https://youtu.be/GYmN77mD29U" target="_blank" rel="noopener" data-film-modal data-youtube-id="GYmN77mD29U" data-film-title="One Day Closer — Official Film (0:30)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                <span id="odc-film">Watch film</span>
+              </a>
+              <a class="btn btn-ghost" href="/apps/one-day-closer/" data-i18n="learnMore">Learn more</a>
+            </div>
+            <div class="mini-links">
+              <a href="/one-day-closer-support.html" data-i18n="support">Support</a>
+              <a href="/one-day-closer-privacy.html" data-i18n="privacy">Privacy</a>
+              <a href="/one-day-closer-terms.html" data-i18n="terms">Terms</a>
             </div>
           </div>
         </article>
 
-        <article class="app">
-          <img class="app-icon" src="/assets/icons/one-day-closer.png" alt="One Day Closer app icon" />
+        <article class="app-card" data-accent="rose">
           <div>
-            <h3>One Day Closer</h3>
-            <p class="tagline">Your days until retirement.</p>
-            <p class="desc">Opens to a full-screen landscape and how long until you retire. Count workdays only, set a gentle daily reminder, keep it on your Home Screen with photo widgets, and optionally back up your date to iCloud. Your photos stay on your device.</p>
+            <div class="app-head">
+              <img class="app-icon" src="/assets/icons/longview.png" alt="Longview app icon" />
+              <div>
+                <span class="app-cat" id="lv-cat">HEALTH · APPLE WATCH</span>
+                <h3 class="app-title">Longview</h3>
+              </div>
+            </div>
+            <p class="app-tagline" id="lv-tagline">Your heart data, against your usual.</p>
+            <p class="app-desc" id="lv-desc">Turns the heart rate, HRV, sleep and activity data your Apple Watch saves to Apple Health into a clear iPhone dashboard. Compare today with your 28-day baseline, swipe across any past day in full calendar history, and enable optional on-device reminders — no subscription, read-only, and Health data stays on your iPhone.</p>
+          </div>
+          <div>
             <div class="app-actions">
-              <a class="btn" href="https://apps.apple.com/app/apple-store/id6797477945?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>App Store</a>
-              <a class="btn ghost" href="https://youtu.be/GYmN77mD29U" target="_blank" rel="noopener" data-film-modal data-youtube-id="GYmN77mD29U" data-film-title="One Day Closer — Official Film (0:30)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>Watch film</a>
-              <a class="btn ghost" href="/apps/one-day-closer/">Learn more</a>
-              <span class="mini-links"><a href="/one-day-closer-support.html">Support</a><a href="/one-day-closer-privacy.html">Privacy</a><a href="/one-day-closer-terms.html">Terms</a></span>
+              <a class="btn btn-primary" href="https://apps.apple.com/app/longview-hrv-trends/id6814414423?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+                <span>App Store</span>
+              </a>
+              <a class="btn btn-ghost" href="/apps/longview/" data-i18n="learnMore">Learn more</a>
+            </div>
+            <div class="mini-links">
+              <a href="/longview-support.html" data-i18n="support">Support</a>
+              <a href="/longview-privacy.html" data-i18n="privacy">Privacy</a>
+              <a href="/longview-terms.html" data-i18n="terms">Terms</a>
             </div>
           </div>
         </article>
 
-        <article class="app">
-          <img class="app-icon" src="/assets/icons/longview.png" alt="Longview app icon" />
+        <article class="app-card" data-accent="violet">
           <div>
-            <h3>Longview</h3>
-            <p class="tagline">Your heart data, against your usual.</p>
-            <p class="desc">Turns the heart rate, HRV, sleep and activity data your Apple Watch saves to Apple Health into a clear iPhone dashboard. Compare today with your 28-day baseline, swipe across any past day in full calendar history, and enable optional on-device reminders — no subscription, read-only, and Health data stays on your iPhone.</p>
-            <div class="app-actions">
-              <a class="btn" href="https://apps.apple.com/app/longview-hrv-trends/id6814414423?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>App Store</a>
-              <a class="btn ghost" href="/apps/longview/">Learn more</a>
-              <span class="mini-links"><a href="/longview-support.html">Support</a><a href="/longview-privacy.html">Privacy</a><a href="/longview-terms.html">Terms</a></span>
+            <div class="app-head">
+              <img class="app-icon" src="/assets/icons/portrait-studio.png" alt="Portrait Studio app icon" />
+              <div>
+                <span class="app-cat" id="ps-cat">PHOTO &amp; VIDEO · COMING SOON</span>
+                <h3 class="app-title">Portrait Studio</h3>
+              </div>
             </div>
+            <p class="app-tagline" id="ps-tagline">Studio headshots, right on iPhone.</p>
+            <p class="app-desc" id="ps-desc">Turn any room into a private portrait studio. Guided lighting coach, natural depth-of-field bokeh, studio backdrops, and multi-platform avatar previews — processed 100% on your device with zero cloud uploads.</p>
           </div>
-        </article>
-
-        <article class="app">
-          <img class="app-icon" src="/assets/icons/portrait-studio.png" alt="Portrait Studio app icon" />
           <div>
-            <h3>Portrait Studio</h3>
-            <p class="tagline">Studio headshots, right on iPhone.</p>
-            <p class="desc">Turn any room into a private portrait studio. Guided lighting coach, natural depth-of-field bokeh, studio backdrops, and multi-platform avatar previews — processed 100% on your device with zero cloud uploads.</p>
             <div class="app-actions">
-              <span class="pill">Coming soon to the App Store</span>
-              <a class="btn ghost" href="/apps/portrait-studio/">Learn more</a>
-              <span class="mini-links"><a href="/portrait-studio-support.html">Support</a><a href="/portrait-studio-privacy.html">Privacy</a><a href="/portrait-studio-terms.html">Terms</a></span>
+              <span class="status-pill" id="ps-status">Coming soon to the App Store</span>
+              <a class="btn btn-ghost" href="/apps/portrait-studio/" data-i18n="learnMore">Learn more</a>
+            </div>
+            <div class="mini-links">
+              <a href="/portrait-studio-support.html" data-i18n="support">Support</a>
+              <a href="/portrait-studio-privacy.html" data-i18n="privacy">Privacy</a>
+              <a href="/portrait-studio-terms.html" data-i18n="terms">Terms</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="about" id="contact">
-      <div>
-        <h2>Why “Goldmere”?</h2>
-        <p>A <i>mere</i> is an old English word for a lake. Near home there is one called Jinshui — “golden water” — and at sunset it looks exactly like our logo. That quiet, unhurried feeling is what we want every app to have.</p>
-      </div>
-      <div>
-        <p style="margin-bottom:6px">Questions, feedback or support for any app:</p>
-        <a class="contact-mail" href="mailto:support@goldmere.app">support@goldmere.app</a>
+    <section class="section" id="story">
+      <div class="story-panel" id="contact">
+        <div>
+          <span class="section-kicker" id="story-kicker">OUR STORY</span>
+          <h2 id="story-title">Why “Goldmere”?</h2>
+          <p id="story-copy">A <em>mere</em> is an old English word for a lake. Near home there is one called Jinshui — “golden water” — and at sunset it looks exactly like our logo. That quiet, unhurried feeling is what we want every app to have.</p>
+        </div>
+        <div class="contact-box">
+          <p class="contact-label" id="contact-label">Questions, feedback, or support for any app:</p>
+          <a class="contact-mail" href="mailto:support@goldmere.app">support@goldmere.app</a>
+          <div class="socials" aria-label="Goldmere on social media">
+            <a class="social-pill" href="https://www.youtube.com/@goldmereapps" rel="me noopener" target="_blank">YouTube</a>
+            <a class="social-pill" href="https://x.com/goldmereapps" rel="me noopener" target="_blank">X</a>
+            <a class="social-pill" href="https://www.instagram.com/goldmereapps/" rel="me noopener" target="_blank">Instagram</a>
+            <a class="social-pill" href="https://www.threads.com/@goldmereapps" rel="me noopener" target="_blank">Threads</a>
+            <a class="social-pill" href="https://www.facebook.com/goldmereapps" rel="me noopener" target="_blank">Facebook</a>
+            <a class="social-pill" href="https://www.reddit.com/user/goldmereapps/" rel="me noopener" target="_blank">Reddit</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <footer class="home-footer">
+    <footer>
       <span>© 2026 Goldmere</span>
-      <span>Made for iPhone</span>
+      <span id="footer-note">Crafted for iPhone &amp; iPad</span>
     </footer>
-  </main>
+  </div>
+
+  <script>
+    const PACKS = {
+      en: {
+        shotLocale: "en",
+        navApps: "Apps",
+        navStory: "Story",
+        navContact: "Contact",
+        heroBadge: "Independent iOS Studio · 5 Apps",
+        heroTitle: 'Small apps,<br /><em>made with care.</em>',
+        heroCopy: "Goldmere builds focused iPhone & iPad apps that each solve one everyday problem well — no accounts, no clutter, just the tool you opened the app for.",
+        ctaExplore: "Explore our apps",
+        ctaFeatured: "See PicTailor v1.6 →",
+        principles: ["No accounts required", "Privacy on-device", "Calm, focused design"],
+        appsKicker: "APP COLLECTION",
+        appsTitle: "Crafted for iPhone & iPad",
+        appsSub: "Five focused tools, each built to stay out of your way.",
+        ptCat: "FEATURED · NEW v1.6",
+        ptTagline: "Long screenshots, finished like a studio.",
+        ptDesc: "Stitch overlapping screenshots, screen recordings, or full Safari pages into one crisp long image. Clean status bars, crop & remove sections, redact, draw, add text watermarks, and frame in Apple devices — all editing tools free, no subscription.",
+        ptMore: "Explore PicTailor →",
+        ccCat: "UTILITIES · SMART TV",
+        ccTagline: "Your iPhone is the TV remote.",
+        ccDesc: "Control Sony and LG smart TVs over Wi-Fi. Discover your TV automatically, pair once, then navigate, type, adjust volume and cast photos or videos — no physical remote needed.",
+        odcCat: "LIFESTYLE · COUNTDOWN",
+        odcTagline: "Your days until retirement.",
+        odcDesc: "Opens to a full-screen landscape and how long until you retire. Count workdays only, set a gentle daily reminder, keep it on your Home Screen with photo widgets, and optionally back up your date to iCloud. Your photos stay on your device.",
+        odcFilm: "Watch film",
+        lvCat: "HEALTH · APPLE WATCH",
+        lvTagline: "Your heart data, against your usual.",
+        lvDesc: "Turns the heart rate, HRV, sleep and activity data your Apple Watch saves to Apple Health into a clear iPhone dashboard. Compare today with your 28-day baseline, swipe across any past day in full calendar history, and enable optional on-device reminders — no subscription, read-only, and Health data stays on your iPhone.",
+        psCat: "PHOTO & VIDEO · COMING SOON",
+        psTagline: "Studio headshots, right on iPhone.",
+        psDesc: "Turn any room into a private portrait studio. Guided lighting coach, natural depth-of-field bokeh, studio backdrops, and multi-platform avatar previews — processed 100% on your device with zero cloud uploads.",
+        psStatus: "Coming soon to the App Store",
+        learnMore: "Learn more",
+        support: "Support",
+        privacy: "Privacy",
+        terms: "Terms",
+        storyKicker: "OUR STORY",
+        storyTitle: 'Why “Goldmere”?',
+        storyCopy: 'A <em>mere</em> is an old English word for a lake. Near home there is one called Jinshui — “golden water” — and at sunset it looks exactly like our logo. That quiet, unhurried feeling is what we want every app to have.',
+        contactLabel: "Questions, feedback, or support for any app:",
+        footerNote: "Crafted for iPhone & iPad"
+      },
+      "zh-hans": {
+        shotLocale: "zh-hans",
+        navApps: "应用",
+        navStory: "品牌故事",
+        navContact: "联系我们",
+        heroBadge: "独立 iOS 工作室 · 5 款应用",
+        heroTitle: '小而专注的应用，<br /><em>用心打磨。</em>',
+        heroCopy: "Goldmere 致力于打造纯粹、克制的 iPhone 与 iPad 工具，每一款都只把一件日常小事做到极致——无需注册账号、没有冗余干扰，打开即用。",
+        ctaExplore: "浏览全部应用",
+        ctaFeatured: "查看 PicTailor v1.6 →",
+        principles: ["无需注册账号", "隐私数据留在本地", "克制纯粹的交互"],
+        appsKicker: "应用合集",
+        appsTitle: "专为 iPhone 与 iPad 打造",
+        appsSub: "五款专注日常场景的小工具，顺手而不打扰。",
+        ptCat: "重点推荐 · 全新 v1.6",
+        ptTagline: "长截图拼接，专业修图一步到位。",
+        ptDesc: "将重叠截图、屏幕录制或整页 Safari 网页整理成一张清晰长图。一键清理状态栏、自由裁切删段、隐私打码、画笔标注、文字水印与 Apple 设备套壳——全部编辑工具免费使用，无订阅。",
+        ptMore: "了解 PicTailor →",
+        ccCat: "效率工具 · 智能电视",
+        ccTagline: "让 iPhone 成为你的电视遥控器。",
+        ccDesc: "通过 Wi-Fi 遥控 Sony 与 LG 智能电视。自动发现设备、一次配对即可方向导航、键盘输入、调节音量并投屏照片与视频，告别实体遥控器。",
+        odcCat: "生活方式 · 倒计时",
+        odcTagline: "距离退休，又近了一天。",
+        odcDesc: "打开即是全屏风景与退休倒计时。支持仅统计工作日、温和的每日提醒、主屏幕照片小组件，并可选通过 iCloud 备份日期，照片始终留在你的设备本地。",
+        odcFilm: "观看短片",
+        lvCat: "健康趋势 · Apple Watch",
+        lvTagline: "用你自己的常态，看懂心脏数据。",
+        lvDesc: "将 Apple Watch 记录在 Apple Health 中的心率、HRV、睡眠与活动数据整理成清晰的 iPhone 看板。与 28 天个人基线对比，自由回溯历史日历，支持本地提醒——无订阅、只读权限，健康数据绝不离开手机。",
+        psCat: "摄影与录像 · 即将上线",
+        psTagline: "用 iPhone 拍出影棚级职业头像。",
+        psDesc: "把任意房间变成你的私人肖像影棚。实时布光引导、自然浅景深虚化、影棚背景与多平台头像预览——100% 本地端侧处理，零云端上传。",
+        psStatus: "即将登陆 App Store",
+        learnMore: "了解更多",
+        support: "技术支持",
+        privacy: "隐私政策",
+        terms: "使用条款",
+        storyKicker: "品牌故事",
+        storyTitle: "为什么叫 “Goldmere”？",
+        storyCopy: "<em>Mere</em> 是古英语中“湖泊”的意思。家乡附近有一片叫作“金水”的湖，日落时分湖面泛起的金色波光正如我们的标志。那种安静、从容的感觉，正是我们希望每一款应用带给你的体验。",
+        contactLabel: "任何应用的问题、建议或技术支持：",
+        footerNote: "专为 iPhone 与 iPad 打造"
+      }
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function applyLanguage(lang) {
+      const active = PACKS[lang] ? lang : "en";
+      const p = PACKS[active];
+      document.documentElement.lang = active;
+
+      el("nav-apps").textContent = p.navApps;
+      el("nav-story").textContent = p.navStory;
+      el("nav-contact").textContent = p.navContact;
+      el("hero-badge").textContent = p.heroBadge;
+      el("hero-title").innerHTML = p.heroTitle;
+      el("hero-copy").textContent = p.heroCopy;
+      el("cta-explore").textContent = p.ctaExplore;
+      el("cta-featured").textContent = p.ctaFeatured;
+      el("cta-featured").href = active === "en" ? "/apps/pictailor/" : `/apps/pictailor/?lang=${active}`;
+      el("principles").innerHTML = p.principles.map((t) => `<span>${t}</span>`).join("");
+
+      el("apps-kicker").textContent = p.appsKicker;
+      el("apps-title").textContent = p.appsTitle;
+      el("apps-sub").textContent = p.appsSub;
+
+      el("pt-cat").textContent = p.ptCat;
+      el("pt-tagline").textContent = p.ptTagline;
+      el("pt-desc").textContent = p.ptDesc;
+      el("pt-more").textContent = p.ptMore;
+      el("pt-more").href = active === "en" ? "/apps/pictailor/" : `/apps/pictailor/?lang=${active}`;
+      el("pt-visual-link").href = active === "en" ? "/apps/pictailor/" : `/apps/pictailor/?lang=${active}`;
+      el("pt-shot-1").src = `/assets/screenshots/pictailor/${p.shotLocale}/01-smart-stitch.jpg`;
+      el("pt-shot-2").src = `/assets/screenshots/pictailor/${p.shotLocale}/04-apple-frame.jpg`;
+
+      el("cc-cat").textContent = p.ccCat;
+      el("cc-tagline").textContent = p.ccTagline;
+      el("cc-desc").textContent = p.ccDesc;
+
+      el("odc-cat").textContent = p.odcCat;
+      el("odc-tagline").textContent = p.odcTagline;
+      el("odc-desc").textContent = p.odcDesc;
+      el("odc-film").textContent = p.odcFilm;
+
+      el("lv-cat").textContent = p.lvCat;
+      el("lv-tagline").textContent = p.lvTagline;
+      el("lv-desc").textContent = p.lvDesc;
+
+      el("ps-cat").textContent = p.psCat;
+      el("ps-tagline").textContent = p.psTagline;
+      el("ps-desc").textContent = p.psDesc;
+      el("ps-status").textContent = p.psStatus;
+
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const key = node.dataset.i18n;
+        if (p[key]) node.textContent = p[key];
+      });
+
+      el("story-kicker").textContent = p.storyKicker;
+      el("story-title").textContent = p.storyTitle;
+      el("story-copy").innerHTML = p.storyCopy;
+      el("contact-label").textContent = p.contactLabel;
+      el("footer-note").textContent = p.footerNote;
+
+      el("lang-select").value = active;
+      const url = new URL(window.location.href);
+      if (active === "en") {
+        url.searchParams.delete("lang");
+      } else {
+        url.searchParams.set("lang", active);
+      }
+      window.history.replaceState({}, "", url);
+    }
+
+    el("lang-select").addEventListener("change", (e) => applyLanguage(e.target.value));
+    const initLang = new URLSearchParams(window.location.search).get("lang");
+    applyLanguage(PACKS[initLang] ? initLang : "en");
+  </script>
 </body>
 </html>
