@@ -555,8 +555,8 @@
     /* ---------- Guides ---------- */
     .guide-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
     .guide-link {
       display: flex;
@@ -788,17 +788,14 @@
     <section class="section" id="guides">
       <div class="section-head">
         <div>
-          <span class="section-kicker">GUIDES · 教程</span>
+          <span class="section-kicker" id="guides-kicker">GUIDES</span>
           <h2 id="guides-title">Step-by-step tutorials</h2>
         </div>
       </div>
-      <div class="guide-grid">
+      <div class="guide-grid" id="guide-grid">
         <a class="guide-link" href="/apps/pictailor/guides/chat-long-screenshot.html"><strong>Screenshot a whole chat conversation</strong><span>Read →</span></a>
         <a class="guide-link" href="/apps/pictailor/guides/full-page-web-screenshot.html"><strong>Full-page screenshot of a website</strong><span>Read →</span></a>
         <a class="guide-link" href="/apps/pictailor/guides/screen-recording-to-long-image.html"><strong>Screen recording to long screenshot</strong><span>Read →</span></a>
-        <a class="guide-link" href="/apps/pictailor/guides/chat-long-screenshot.zh-hans.html"><strong>聊天记录截成一张长图</strong><span>查看 →</span></a>
-        <a class="guide-link" href="/apps/pictailor/guides/full-page-web-screenshot.zh-hans.html"><strong>截取整个网页的长截图</strong><span>查看 →</span></a>
-        <a class="guide-link" href="/apps/pictailor/guides/screen-recording-to-long-image.zh-hans.html"><strong>录屏转成一张长截图</strong><span>查看 →</span></a>
       </div>
     </section>
 
@@ -888,7 +885,13 @@
         "Remove ads permanently across the entire app",
         "Pay once with your Apple ID—never auto-renews, restorable anytime"
       ],
+      guidesKicker: "GUIDES",
       guidesTitle: "Step-by-step tutorials",
+      guides: [
+        { title: "Screenshot a whole chat conversation", href: "/apps/pictailor/guides/chat-long-screenshot.html", cta: "Read →" },
+        { title: "Full-page screenshot of a website", href: "/apps/pictailor/guides/full-page-web-screenshot.html", cta: "Read →" },
+        { title: "Screen recording to long screenshot", href: "/apps/pictailor/guides/screen-recording-to-long-image.html", cta: "Read →" }
+      ],
       legalTitle: "Support & Legal",
       support: "Support",
       privacy: "Privacy Policy",
@@ -958,7 +961,13 @@
         "永久移除应用内全部广告",
         "跟随 Apple ID 一次买断，永不自动续费，换机随时恢复购买"
       ],
+      guidesKicker: "教程",
       guidesTitle: "实用操作教程",
+      guides: [
+        { title: "聊天记录截成一张长图", href: "/apps/pictailor/guides/chat-long-screenshot.zh-hans.html", cta: "查看 →" },
+        { title: "截取整个网页的长截图", href: "/apps/pictailor/guides/full-page-web-screenshot.zh-hans.html", cta: "查看 →" },
+        { title: "录屏转成一张长截图", href: "/apps/pictailor/guides/screen-recording-to-long-image.zh-hans.html", cta: "查看 →" }
+      ],
       legalTitle: "支持与法律条款",
       support: "技术支持与 FAQ",
       privacy: "隐私政策",
@@ -988,7 +997,13 @@
       featuresTitle: "把常用需求做到極致，不添多餘負擔",
       pricingKicker: "透明定價",
       pricingTitle: "編輯工具全免費，Plus 一次性買斷",
+      guidesKicker: "教學",
       guidesTitle: "實用操作教學",
+      guides: [
+        { title: "聊天記錄截成一張長圖", href: "/apps/pictailor/guides/chat-long-screenshot.zh-hans.html", cta: "檢視 →" },
+        { title: "擷取整個網頁的長截圖", href: "/apps/pictailor/guides/full-page-web-screenshot.zh-hans.html", cta: "檢視 →" },
+        { title: "螢幕錄影轉成一張長截圖", href: "/apps/pictailor/guides/screen-recording-to-long-image.zh-hans.html", cta: "檢視 →" }
+      ],
       legalTitle: "支援與法律條款",
       support: "技術支援與 FAQ",
       privacy: "隱私政策",
@@ -1147,7 +1162,11 @@
         </div>
       `;
 
+      el("guides-kicker").textContent = pack.guidesKicker;
       el("guides-title").textContent = pack.guidesTitle;
+      el("guide-grid").innerHTML = pack.guides.map((g) => `
+        <a class="guide-link" href="${g.href}"><strong>${g.title}</strong><span>${g.cta}</span></a>
+      `).join("");
       el("legal-title").textContent = pack.legalTitle;
       el("support-link").textContent = pack.support;
       el("support-link").href = `/pictailor-support.html?lang=${currentLang}`;
