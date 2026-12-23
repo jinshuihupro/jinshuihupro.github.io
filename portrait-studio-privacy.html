@@ -36,7 +36,7 @@
         <p>Optional one-time purchases (Single HD Pack and Pro Lifetime) are processed entirely by Apple through the App Store. We do not receive or store your payment details. Purchase entitlements are verified locally via StoreKit 2.</p>
 
         <h3>4. Local Storage</h3>
-        <p>Your saved custom format presets and preferences are stored locally on your device via iOS UserDefaults. Uninstalling the App removes this local data.</p>
+        <p>Your saved custom format presets, preferences and purchase reference IDs are stored locally on your device via iOS UserDefaults. Deleting the App removes this local data. See <a href="#face-data">Section 7</a> for pending exports and temporary sharing files.</p>
 
         <h3>5. Children's Privacy</h3>
         <p>Portrait Studio does not knowingly collect personal information from children under 13 (or the applicable age in your jurisdiction).</p>
@@ -44,11 +44,12 @@
         <h3>6. Contact Us</h3>
         <p>Email: <a href="mailto:jinshuihu.app@gmail.com">jinshuihu.app@gmail.com</a></p>
 
-        <h3>7. Face Data</h3>
-        <p><strong>What face data the App processes.</strong> When you use the live camera coach or edit a photo, Portrait Studio uses Apple's on-device Vision framework to detect, in real time: the position and size of faces in the frame and how many faces are present; facial landmark points for the eyes and the bridge of the nose; head pose angles (roll, yaw, and pitch); an estimate of how open the eyes are, used for the blink-aware auto-shutter; a face capture-quality score, used to pick the best frame from a short burst; and a person-segmentation mask that separates you from the background, used for background guidance and studio backdrops. The App does not identify you, does not recognize or compare faces, and does not create a face profile or face template.</p>
-        <p><strong>How face data is used.</strong> Face data is used only to provide the App's features: framing, lighting, and pose guidance, the optional auto-shutter, burst frame selection, checking that a photo contains one person, and rendering backdrops and background blur.</p>
-        <p><strong>Storage, retention, and deletion.</strong> All face data is processed in the App's memory on your iPhone only. It is never written to disk and is discarded as soon as it has been used, and at the latest when you leave the current session or close the App. The App does not keep a history of your photos. Your photos stay on your device unless you choose to export them. A temporary copy made for the iOS share sheet is deleted when the share sheet closes. If you buy a Single HD Pack, the purchased export is kept in the App's private local storage only until it is delivered to you, and is deleted after delivery or if the purchase is cancelled or fails. Copies you save to Photos, Files, or another destination remain under your control. Uninstalling the App removes all data stored by the App.</p>
-        <p><strong>Sharing and third parties.</strong> Face data is never uploaded, transmitted, sold, or shared with us or with any third party, and it is never stored on any server. The App's anonymous crash diagnostics (Sentry) and aggregate product analytics (Firebase Analytics) never include photos, face data, or values derived from them.</p>
+        <h3 id="face-data">7. Face Data</h3>
+        <p><strong>What we process.</strong> Portrait Studio uses Apple Vision on your iPhone to analyze live camera frames and photos you select. Depending on the feature, the app processes face count, position and size, eye and nose landmarks, head angles, eye openness, facial lighting and capture quality. It also generates a person mask to separate the subject from the background.</p>
+        <p><strong>How we use it.</strong> These results guide framing, pose and lighting, help avoid blinks during automatic capture, select a shot from a burst, check for a single face, crop portraits and apply background effects. We do not identify people, match identities or create biometric profiles.</p>
+        <p><strong>Storage, retention, and deletion.</strong> The app keeps measurements and masks in memory for camera and editing operations. New measurements replace earlier ones. Resetting or replacing a photo clears its face rectangle. The app does not save these results to persistent storage.</p>
+        <p><strong>Portrait files.</strong> When you start a Single HD Pack purchase, the app saves a protected export copy on your iPhone, excluded from backup, so you can resume delivery. It attempts to remove the copy after confirmed delivery, cancellation or a purchase error. Pending or undelivered copies have no fixed expiry. The app also attempts to remove temporary sharing files when the share sheet closes. Interrupted or failed cleanup may leave files on the device. Deleting the app removes its local files. Manage copies you save or share at the destination you choose.</p>
+        <p><strong>Sharing and third parties.</strong> We do not upload, sell or share facial measurements or masks. The app does not send photos or facial analysis results to our servers, Firebase Analytics or Sentry. If you export a portrait, your chosen destination may store or sync it under its own policies.</p>
       </section>
     </div>
   </main>
