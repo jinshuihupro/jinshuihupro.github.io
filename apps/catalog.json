@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "maxVisibleCount": 4,
+  "providerToken": "123596542",
+  "moreUrl": "https://goldmere.app/",
+  "apps": [
+    {
+      "id": "pictailor",
+      "bundleId": "com.duomi.pictailor",
+      "appStoreId": "1589654548",
+      "urlScheme": "pictailor",
+      "iconUrl": "https://goldmere.app/assets/icons/pictailor.png",
+      "priority": 10,
+      "enabled": true,
+      "minIOSVersion": "17.0",
+      "name": {
+        "en": "PicTailor",
+        "zh-Hans": "PicTailor"
+      },
+      "tagline": {
+        "en": "Long screenshots, finished like a studio.",
+        "zh-Hans": "长截图拼接，专业修图一步到位。"
+      }
+    },
+    {
+      "id": "click-cast",
+      "bundleId": "com.duomi.remotecontrol",
+      "appStoreId": "6478473524",
+      "urlScheme": "clickcast",
+      "iconUrl": "https://goldmere.app/assets/icons/click-cast.png",
+      "priority": 20,
+      "enabled": true,
+      "minIOSVersion": "17.0",
+      "name": {
+        "en": "Click Cast",
+        "zh-Hans": "Click Cast"
+      },
+      "tagline": {
+        "en": "Your iPhone is the TV remote.",
+        "zh-Hans": "让 iPhone 成为你的电视遥控器。"
+      }
+    },
+    {
+      "id": "one-day-closer",
+      "bundleId": "com.duomi.retirement",
+      "appStoreId": "6797477945",
+      "urlScheme": "onedaycloser",
+      "iconUrl": "https://goldmere.app/assets/icons/one-day-closer.png",
+      "priority": 30,
+      "enabled": true,
+      "minIOSVersion": "17.0",
+      "name": {
+        "en": "One Day Closer",
+        "zh-Hans": "One Day Closer"
+      },
+      "tagline": {
+        "en": "Your days until retirement.",
+        "zh-Hans": "距离退休，又近了一天。"
+      }
+    },
+    {
+      "id": "longview",
+      "bundleId": "com.duomi.stresswatch",
+      "appStoreId": "6814414423",
+      "urlScheme": "longview",
+      "iconUrl": "https://goldmere.app/assets/icons/longview.png",
+      "priority": 40,
+      "enabled": true,
+      "minIOSVersion": "17.0",
+      "name": {
+        "en": "Longview",
+        "zh-Hans": "Longview"
+      },
+      "tagline": {
+        "en": "Your heart data, against your usual.",
+        "zh-Hans": "用你自己的常态，看懂心脏数据。"
+      }
+    },
+    {
+      "id": "portrait-studio",
+      "bundleId": "com.duomi.specshot",
+      "appStoreId": "",
+      "urlScheme": "portraitstudio",
+      "iconUrl": "https://goldmere.app/assets/icons/portrait-studio.png",
+      "priority": 50,
+      "enabled": false,
+      "minIOSVersion": "17.0",
+      "name": {
+        "en": "Portrait Studio",
+        "zh-Hans": "Portrait Studio"
+      },
+      "tagline": {
+        "en": "Studio headshots, right on iPhone.",
+        "zh-Hans": "用 iPhone 拍出影棚级职业头像。"
+      }
+    }
+  ]
+}
