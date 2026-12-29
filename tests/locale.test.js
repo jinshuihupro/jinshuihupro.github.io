@@ -14,3 +14,11 @@ test("regional and script fallback", () => {
   assert.equal(pick("?lang=constructor", ["nl"]), "en");
   assert.equal(GoldmereLocale.resolve(new URL("https://goldmere.app/?lang=de"), ["ja"], ["en","ja"]), "ja");
 });
+test("Italian pages handle region codes and preserve older PicTailor language links", () => {
+  assert.equal(pick("?lang=it-IT", ["en"]), "it");
+  assert.equal(pick("", ["it-CH"]), "it");
+  assert.equal(pick("#pt-BR", ["it"]), "pt-br");
+  assert.equal(pick("#es", ["it"]), "es");
+  assert.equal(pick("?lang=it#fr", ["en"]), "it");
+  assert.equal(pick("#editor", ["it"]), "it");
+});

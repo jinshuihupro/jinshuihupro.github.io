@@ -14,8 +14,9 @@
   }
 
   function resolve(url, preferences, supported) {
-    const legacy = { "#english": "en", "#zh-hans": "zh-hans", "#zh-hant": "zh-hant" };
-    return [url.searchParams.get("lang"), legacy[url.hash], ...preferences]
+    const fragment = url.hash.slice(1).toLowerCase();
+    const legacy = fragment === "english" ? "en" : supported.includes(fragment) ? fragment : "";
+    return [url.searchParams.get("lang"), legacy, ...preferences]
       .map(normalize).find(code => supported.includes(code)) || "en";
   }
 

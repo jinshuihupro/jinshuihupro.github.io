@@ -201,8 +201,8 @@ globalThis.GoldmereStudio = {
     "appsTitle": "Per iPhone e iPad",
     "appsSub": "Cinque strumenti per ogni giorno.",
     "ptCat": "In evidenza · v1.6",
-    "ptTagline": "Schermate lunghe e precise.",
-    "ptDesc": "Unisci schermate, registrazioni o pagine di Safari. Ritaglia e ripulisci la barra di stato.",
+    "ptTagline": "Tutta la chat in un’unica immagine.",
+    "ptDesc": "Unisci screenshot e salva registrazioni o pagine di Safari in una sola immagine. Ritaglia i bordi e rimuovi la barra di stato.",
     "ptMore": "PicTailor →",
     "ccCat": "Smart TV",
     "ccTagline": "Il tuo iPhone diventa telecomando.",
@@ -227,7 +227,7 @@ globalThis.GoldmereStudio = {
     "storyCopy": "Mere significa lago in inglese antico. Al tramonto il lago Jinshui, vicino a casa, diventa dorato come il nostro logo. Vogliamo portare quella calma in ogni app.",
     "contactLabel": "Domande, commenti e assistenza",
     "footerNote": "Per iPhone e iPad",
-    "shotLocale": "en"
+    "shotLocale": "it"
   },
   "ja": {
     "navApps": "アプリ",

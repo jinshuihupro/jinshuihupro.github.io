@@ -12,6 +12,17 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <title>PicTailor — Long Screenshots &amp; Studio Editor | Goldmere</title>
+  <link rel="alternate" hreflang="en" href="https://goldmere.app/apps/pictailor/?lang=en" />
+  <link rel="alternate" hreflang="zh-hans" href="https://goldmere.app/apps/pictailor/?lang=zh-hans" />
+  <link rel="alternate" hreflang="zh-hant" href="https://goldmere.app/apps/pictailor/?lang=zh-hant" />
+  <link rel="alternate" hreflang="de" href="https://goldmere.app/apps/pictailor/?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://goldmere.app/apps/pictailor/?lang=fr" />
+  <link rel="alternate" hreflang="es" href="https://goldmere.app/apps/pictailor/?lang=es" />
+  <link rel="alternate" hreflang="it" href="https://goldmere.app/apps/pictailor/?lang=it" />
+  <link rel="alternate" hreflang="pt-br" href="https://goldmere.app/apps/pictailor/?lang=pt-br" />
+  <link rel="alternate" hreflang="ja" href="https://goldmere.app/apps/pictailor/?lang=ja" />
+  <link rel="alternate" hreflang="ko" href="https://goldmere.app/apps/pictailor/?lang=ko" />
+  <link rel="alternate" hreflang="x-default" href="https://goldmere.app/apps/pictailor/" />
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/icons/pictailor.png" />
   <script src="/assets/ct.js" defer></script>
@@ -103,6 +114,7 @@
       min-width: 0;
     }
     .lang-wrap {
+      min-width: 0;
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -116,6 +128,8 @@
       pointer-events: none;
     }
     .lang-select {
+      min-width: 0;
+      text-overflow: ellipsis;
       appearance: none;
       -webkit-appearance: none;
       padding: 8px 28px 8px 13px;
@@ -681,24 +695,23 @@
       .tool-grid, .bento, .pricing-grid, .guide-grid { grid-template-columns: 1fr; }
       .dock-panel { padding: 20px; }
     }
+    @media (max-width: 365px) {
+      .topbar { gap: 8px; }
+      .back-brand img { display: none; }
+      .stage-shot.left { transform: translate(-19vw, 18px) rotate(-5deg) scale(0.82); }
+      .stage-shot.right { transform: translate(19vw, 18px) rotate(5deg) scale(0.82); }
+      .stage-tab { padding-inline: 10px; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="back-brand" href="/"><img src="/assets/logo.svg" alt="" /><span id="back-label">← Goldmere</span></a>
+      <a data-localize class="back-brand" href="/"><img src="/assets/logo.svg" alt="" /><span id="back-label">← Goldmere</span></a>
       <div class="topbar-right">
         <span class="lang-wrap">
           <select class="lang-select" id="lang-select" aria-label="Language">
             <option value="en">English</option>
-            <option value="zh-hans">简体中文</option>
-            <option value="zh-hant">繁體中文</option>
-            <option value="ja">日本語</option>
-            <option value="ko">한국어</option>
-            <option value="de">Deutsch</option>
-            <option value="fr">Français</option>
-            <option value="pt-BR">Português (BR)</option>
-            <option value="es">Español</option>
           </select>
         </span>
         <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/apple-store/id1589654548?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener">
@@ -818,9 +831,9 @@
     <section class="legal-bar">
       <strong id="legal-title">Support &amp; Legal</strong>
       <div class="legal-links">
-        <a id="support-link" href="/pictailor-support.html?lang=en">Support</a>
-        <a id="privacy-link" href="/pictailor-privacy.html?lang=en">Privacy Policy</a>
-        <a id="terms-link" href="/pictailor-terms.html?lang=en">Terms of Service</a>
+        <a data-localize id="support-link" href="/pictailor-support.html">Support</a>
+        <a data-localize id="privacy-link" href="/pictailor-privacy.html">Privacy Policy</a>
+        <a data-localize id="terms-link" href="/pictailor-terms.html">Terms of Service</a>
         <a href="mailto:support@goldmere.app">support@goldmere.app</a>
       </div>
     </section>
@@ -842,8 +855,9 @@
     <img id="lightbox-img" src="" alt="" />
   </div>
 
+  <script src="/assets/i18n/locale.js"></script>
   <script>
-    const SUPPORTED_LANGUAGES = ["en", "zh-hans", "zh-hant", "ja", "ko", "de", "fr", "pt-BR", "es"];
+    const SUPPORTED_LANGUAGES = ["en", "zh-hans", "zh-hant", "ja", "ko", "de", "fr", "pt-br", "es", "it"];
 
     const EN_BASE = {
       shotLocale: "en",
@@ -1074,7 +1088,7 @@
         privacy: "Confidentialité",
         terms: "Conditions d’utilisation"
       },
-      "pt-BR": {
+      "pt-br": {
         hero: "Junte prints, gravações de tela ou páginas do Safari em uma imagem longa e nítida — limpe a barra de status, oculte dados, anote, adicione marca d’água e molduras Apple.",
         ctaPrimary: "Baixar na App Store",
         ctaSecondary: "Explorar editor v1.6",
@@ -1083,6 +1097,89 @@
         support: "Suporte",
         privacy: "Privacidade",
         terms: "Termos de serviço"
+      },
+      it: {
+        shotLocale: "it",
+        pageTitle: "PicTailor · Screenshot lunghi per iPhone e iPad | Goldmere",
+        badge: "v1.6 · iPhone e iPad",
+        titleHtml: 'Tutta la chat<br /><span class="accent">in un’unica immagine.</span>',
+        hero: "Unisci gli screenshot di una conversazione, trasforma una registrazione dello schermo in un’immagine lunga o salva una pagina di Safari. Prima di condividere il risultato, ritaglia i bordi e nascondi i nomi.",
+        ctaPrimary: "Scarica dall’App Store",
+        ctaSecondary: "Scopri l’editor",
+        trust: ["Tutti gli strumenti gratis", "Senza account", "Plus senza abbonamento"],
+        dockKicker: "NOVITÀ DELLA VERSIONE 1.6",
+        dockTitle: "Prima ritaglia, poi aggiungi i dettagli",
+        dockSub: "Passa da Ritaglia a Strumenti con un tocco. Hai sei comandi per volta e puoi annullare o ripetere le modifiche senza lasciare la schermata.",
+        tabCrop: "Ritaglia",
+        tabTools: "Strumenti",
+        newLabel: "NOVITÀ",
+        cropCaption: "Regola le giunzioni, elimina un tratto della chat o rimuovi la barra di stato.",
+        toolsCaption: "Oscura i dati personali, evidenzia un passaggio e aggiungi una cornice o una filigrana.",
+        cropTools: [
+          { name: "Ritaglio assiale", desc: "Regola con precisione il punto in cui due immagini si incontrano, in verticale o in orizzontale." },
+          { name: "Ritaglia bordi", desc: "Rimuovi i margini in alto, in basso o ai lati." },
+          { name: "Ritaglio singolo", desc: "Ritaglia un solo screenshot senza modificare gli altri." },
+          { name: "Rimuovi sezione", desc: "Elimina un annuncio o un messaggio al centro della chat. Le due parti si ricongiungono automaticamente." },
+          { name: "Dividi immagine", desc: "Dividi uno screenshot lungo in più immagini per un carosello o una presentazione." },
+          { name: "Pulisci", isNew: true, desc: "Rimuovi le barre di stato e di scorrimento con un tocco. Tieni premuto per vedere l’originale." }
+        ],
+        editTools: [
+          { name: "Oscura", desc: "Scegli fra otto stili, tra cui mosaico, sfocatura, nido d’ape e riempimento con il colore di sfondo." },
+          { name: "Disegna", desc: "Disegna a mano libera o usa frecce curve, linee, rettangoli e ovali. Puoi spostarli anche dopo averli tracciati." },
+          { name: "Testo", desc: "Aggiungi una nota con o senza sfondo o con un contorno. Scegli fra nove colori, spostala, ruotala e ridimensionala." },
+          { name: "Bordo", desc: "Aggiungi bordi, divisori e angoli arrotondati. Scegli fra 18 colori o esporta in PNG con sfondo trasparente." },
+          { name: "Cornice", isNew: true, desc: "Inserisci lo screenshot in una cornice iPhone o iPad, verticale o orizzontale, con una delle quattro finiture metalliche." },
+          { name: "Filigrana", isNew: true, desc: "Inserisci il testo una volta o ripetilo. Regola posizione, dimensioni, spaziatura, rotazione e opacità." }
+        ],
+        galleryKicker: "GALLERIA",
+        galleryTitle: "PicTailor in azione",
+        gallerySub: "Tocca un’immagine per ingrandirla.",
+        shotAlt: {
+          "01-smart-stitch": "Tre screenshot di una chat uniti in una sola immagine",
+          "02-crop-clean": "Ritaglio della chat e rimozione delle barre",
+          "03-annotate": "Nome oscurato e passaggio evidenziato con una freccia",
+          "04-apple-frame": "Conversazione in una cornice iPhone con filigrana",
+          "05-scroll-capture": "Da registrazione dello schermo a immagine lunga",
+          "06-web-snapshot": "Acquisizione di una pagina intera in Safari",
+          "07-flexible-export": "Foto affiancate in orizzontale e disposte in verticale"
+        },
+        featuresKicker: "FUNZIONI",
+        featuresTitle: "Dallo screenshot alla condivisione",
+        features: [
+          { icon: "⧉", title: "Unione automatica", desc: "Seleziona gli screenshot di una chat o di un articolo. PicTailor riconosce i punti in comune e allinea le immagini." },
+          { icon: "●", teal: true, title: "Registrazioni e pagine web", desc: "Registra lo schermo mentre scorri o usa il menu di condivisione di Safari per acquisire una pagina intera." },
+          { icon: "✦", teal: true, title: "Barre nascoste in un tocco", desc: "Rimuovi la barra di stato e quella di scorrimento sia in modalità chiara che scura. Tieni premuto per confrontare il risultato." },
+          { icon: "✎", title: "Privacy e annotazioni", desc: "Nascondi nomi, foto del profilo e cifre riservate. Metti in risalto i dettagli con frecce, forme e testo." },
+          { icon: "▣", teal: true, title: "Cornici e bordi", desc: "Scegli una cornice iPhone o iPad anche per le immagini più lunghe. Puoi usare uno sfondo sfumato o trasparente." },
+          { icon: "©", title: "Filigrana ed esportazione", desc: "Aggiungi la tua firma e salva l’immagine alla risoluzione originale in Foto o File oppure condividila con un’altra app." }
+        ],
+        pricingKicker: "PREZZI",
+        pricingTitle: "Modifica gratis. Per Plus paghi una volta sola.",
+        freeTag: "GRATIS",
+        freeItems: [
+          "Unisci foto e screenshot senza limiti",
+          "Usa gratis tutti i 12 strumenti di modifica",
+          "Salva pagine intere da Safari ed esporta in alta risoluzione",
+          "Esporta tre immagini da registrazioni dello schermo al giorno. Se disponibile, guarda un video pubblicitario fino alla fine per un’esportazione in più"
+        ],
+        plusTag: "ACQUISTO UNICO · NESSUN ABBONAMENTO",
+        plusItems: [
+          "Esporta senza limiti le immagini ricavate dalle registrazioni dello schermo",
+          "Elimina per sempre gli annunci da tutta l’app",
+          "Acquista una volta con il tuo account Apple e ripristina l’acquisto quando vuoi. Nessun rinnovo automatico"
+        ],
+        guidesKicker: "GUIDE",
+        guidesTitle: "Come usare PicTailor",
+        guides: [
+          { title: "Salvare una conversazione in una sola immagine", href: "/apps/pictailor/guides/chat-long-screenshot.it.html", cta: "Leggi →" },
+          { title: "Catturare un’intera pagina web", href: "/apps/pictailor/guides/full-page-web-screenshot.it.html", cta: "Leggi →" },
+          { title: "Creare uno screenshot lungo da una registrazione", href: "/apps/pictailor/guides/screen-recording-to-long-image.it.html", cta: "Leggi →" }
+        ],
+        legalTitle: "Assistenza e informazioni legali",
+        support: "Assistenza",
+        privacy: "Informativa sulla privacy",
+        terms: "Termini di servizio",
+        footerNote: "Progettata per iPhone e iPad"
       },
       es: {
         hero: "Une capturas, grabaciones de pantalla o páginas de Safari en una sola imagen larga: limpia la barra de estado, oculta datos, anota, añade marca de agua y marcos de dispositivos Apple.",
@@ -1122,17 +1219,23 @@
         <div class="tool-card${t.isNew ? " is-new" : ""}">
           <div class="tool-top">
             <span class="tool-name">${t.name}</span>
-            ${t.isNew ? '<span class="new-tag">NEW</span>' : ""}
+            ${t.isNew ? `<span class="new-tag">${pack.newLabel || "NEW"}</span>` : ""}
           </div>
           <p class="tool-desc">${t.desc}</p>
         </div>
       `).join("");
     }
 
+    const originalTitle = document.title;
+    const originalDescription = document.querySelector('meta[name="description"]').content;
     function applyLanguage(lang) {
       currentLang = SUPPORTED_LANGUAGES.includes(lang) ? lang : "en";
       const pack = getPack(currentLang);
-      document.documentElement.lang = currentLang;
+      const italian = lang === "it";
+      document.querySelector(".hero-stage").setAttribute("aria-label", italian ? "Anteprima di PicTailor" : "PicTailor interface preview");
+      document.querySelector(".stage-switch").setAttribute("aria-label", italian ? "Modalità di modifica" : "Editor stages");
+      el("lightbox").setAttribute("aria-label", italian ? "Anteprima dello screenshot" : "Screenshot preview");
+      el("lightbox-close").setAttribute("aria-label", italian ? "Chiudi" : "Close");
 
       el("back-label").textContent = pack.back;
       el("hero-badge").textContent = pack.badge;
@@ -1156,7 +1259,10 @@
       document.querySelectorAll("[data-shot-key]").forEach((node) => {
         const key = node.dataset.shotKey;
         const img = node.querySelector("img");
-        if (img) img.src = `/assets/screenshots/pictailor/${pack.shotLocale}/${key}.jpg`;
+        if (!img) return;
+        img.dataset.originalAlt ??= img.alt;
+        img.alt = pack.shotAlt?.[key] || img.dataset.originalAlt;
+        img.src = `/assets/screenshots/pictailor/${pack.shotLocale}/${key}.jpg`;
       });
 
       el("features-kicker").textContent = pack.featuresKicker;
@@ -1191,17 +1297,11 @@
       `).join("");
       el("legal-title").textContent = pack.legalTitle;
       el("support-link").textContent = pack.support;
-      el("support-link").href = `/pictailor-support.html?lang=${currentLang}`;
       el("privacy-link").textContent = pack.privacy;
-      el("privacy-link").href = `/pictailor-privacy.html?lang=${currentLang}`;
       el("terms-link").textContent = pack.terms;
-      el("terms-link").href = `/pictailor-terms.html?lang=${currentLang}`;
       el("footer-note").textContent = pack.footerNote;
 
-      el("lang-select").value = currentLang;
-      const url = new URL(window.location.href);
-      url.searchParams.set("lang", currentLang);
-      window.history.replaceState({}, "", url);
+      return { title: pack.pageTitle || originalTitle, description: lang === "en" ? originalDescription : pack.hero };
     }
 
     document.querySelectorAll(".stage-tab").forEach((tab) => {
@@ -1210,8 +1310,6 @@
         renderStageTools();
       });
     });
-
-    el("lang-select").addEventListener("change", (e) => applyLanguage(e.target.value));
 
     // Lightbox preview for any screenshot
     const lightbox = el("lightbox");
@@ -1230,8 +1328,7 @@
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
-    const initLang = new URLSearchParams(window.location.search).get("lang");
-    applyLanguage(SUPPORTED_LANGUAGES.includes(initLang) ? initLang : "en");
+    GoldmereLocale.mount(el("lang-select"), SUPPORTED_LANGUAGES, applyLanguage);
   </script>
 </body>
 </html>
