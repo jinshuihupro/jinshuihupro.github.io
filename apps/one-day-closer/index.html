@@ -14,10 +14,21 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/ct.js" defer></script>
   <script src="/assets/video-modal.js" defer></script>
+  <link rel="alternate" hreflang="en" href="https://goldmere.app/apps/one-day-closer/?lang=en" />
+  <link rel="alternate" hreflang="zh-hans" href="https://goldmere.app/apps/one-day-closer/?lang=zh-hans" />
+  <link rel="alternate" hreflang="zh-hant" href="https://goldmere.app/apps/one-day-closer/?lang=zh-hant" />
+  <link rel="alternate" hreflang="de" href="https://goldmere.app/apps/one-day-closer/?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://goldmere.app/apps/one-day-closer/?lang=fr" />
+  <link rel="alternate" hreflang="es" href="https://goldmere.app/apps/one-day-closer/?lang=es" />
+  <link rel="alternate" hreflang="it" href="https://goldmere.app/apps/one-day-closer/?lang=it" />
+  <link rel="alternate" hreflang="pt-br" href="https://goldmere.app/apps/one-day-closer/?lang=pt-br" />
+  <link rel="alternate" hreflang="ja" href="https://goldmere.app/apps/one-day-closer/?lang=ja" />
+  <link rel="alternate" hreflang="ko" href="https://goldmere.app/apps/one-day-closer/?lang=ko" />
+  <link rel="alternate" hreflang="x-default" href="https://goldmere.app/apps/one-day-closer/" />
 </head>
 <body>
   <main class="product-page">
-    <a class="back-link" href="/">← Back to Goldmere</a>
+    <a data-localize class="back-link" href="/">← Goldmere</a>
 
     <section class="hero">
       <span class="eyebrow">iPhone &amp; iPad · Free</span>
@@ -28,11 +39,7 @@
       <p id="hero-copy">One Day Closer opens to a full-screen landscape and how long until you retire. Every day you open it, you are one day closer.</p>
       <div class="app-actions">
         <a class="btn" href="https://apps.apple.com/app/apple-store/id6797477945?pt=123596542&amp;ct=website&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>App Store</a>
-        <div class="meta-row" id="language-switcher" style="margin-top:0">
-          <button class="pill active" type="button" data-lang="en">English</button>
-          <button class="pill" type="button" data-lang="zh-hans">简体中文</button>
-          <button class="pill" type="button" data-lang="zh-hant">繁體中文</button>
-        </div>
+        <select id="lang-select" class="pill" aria-label="Language"><option>English</option></select>
       </div>
     </section>
 
@@ -65,17 +72,17 @@
         <li>A daily reminder at the time you choose. You can turn it off any time.</li>
         <li>Home Screen, Lock Screen and StandBy widgets with your photo as the background.</li>
         <li>Share this page, a designed card or a single line, or save the card to Photos.</li>
-        <li>Optional iCloud backup: save your retirement date from Settings and restore it on another device with the same Apple Account.</li>
+        <li>Optional iCloud backup: save your retirement date and important dates from Settings and restore it on another device with the same Apple Account.</li>
       </ul>
-      <p class="features-note" id="features-note">No account, no ads, no in-app purchases. Your date and photos stay on this device by default, with optional iCloud backup for your retirement date. Built-in photos are from Unsplash.</p>
+      <p class="features-note" id="features-note">Choose from 10 languages in Settings → Language. Track up to five important dates with yearly repeats and reminders. Back up dates to iCloud manually. Personal photos stay on your device. Landscapes by Unsplash.</p>
     </section>
 
     <section class="legal-bar">
       <strong id="links-title">Support &amp; Legal</strong>
       <div class="legal-bar-links">
-        <a id="support-link" href="/one-day-closer-support.html?lang=en">Support</a>
-        <a id="privacy-link" href="/one-day-closer-privacy.html?lang=en">Privacy Policy</a>
-        <a id="terms-link" href="/one-day-closer-terms.html?lang=en">Terms of Service</a>
+        <a data-localize id="support-link" href="/one-day-closer-support.html?lang=en">Support</a>
+        <a data-localize id="privacy-link" href="/one-day-closer-privacy.html?lang=en">Privacy Policy</a>
+        <a data-localize id="terms-link" href="/one-day-closer-terms.html?lang=en">Terms of Service</a>
         <a href="mailto:support@goldmere.app">support@goldmere.app</a>
       </div>
     </section>
@@ -88,94 +95,266 @@
 
     <footer>© 2026 Goldmere</footer>
   </main>
+  <script src="/assets/i18n/locale.js"></script>
   <script>
     const contentByLanguage = {
       en: {
+        free: "Free", shots: ["Retirement date", "Photo and font", "Big Countdown", "Widgets"],
         filmLabel: "Watch the film · 0:30",
         featuresTitle: "What's in One Day Closer",
-        features: ["A full-screen landscape home. Swipe for days, years and months, minutes and seconds.", "aA: change the photo, font and color, or use your own photo.", "Big Countdown: months, weeks, days and seconds at once, in portrait or landscape.", "Count workdays only, and take off your vacation days.", "A daily reminder at the time you choose. You can turn it off any time.", "Home Screen, Lock Screen and StandBy widgets with your photo as the background.", "Share this page, a designed card or a single line, or save the card to Photos.", "Optional iCloud backup: save your retirement date from Settings and restore it on another device with the same Apple Account."],
-        featuresNote: "No account, no ads, no in-app purchases. Your date and photos stay on this device by default, with optional iCloud backup for your retirement date. Built-in photos are from Unsplash.",
+        features: ["A full-screen landscape home. Swipe for days, years and months, minutes and seconds.", "aA: change the photo, font and color, or use your own photo.", "Big Countdown: months, weeks, days and seconds at once, in portrait or landscape.", "Count workdays only, and take off your vacation days.", "A daily reminder at the time you choose. You can turn it off any time.", "Home Screen, Lock Screen and StandBy widgets with your photo as the background.", "Share this page, a designed card or a single line, or save the card to Photos.", "Optional iCloud backup: save your retirement date and important dates from Settings and restore it on another device with the same Apple Account."],
+        featuresNote: "Choose from 10 languages in Settings → Language. Track up to five important dates with yearly repeats and reminders. Back up dates to iCloud manually. Personal photos stay on your device. Landscapes by Unsplash.",
         hero: "One Day Closer opens to a full-screen landscape and how long until you retire. Every day you open it, you are one day closer.",
         title: "Support & Legal",
-        support: { label: "Support", href: "/one-day-closer-support.html?lang=en" },
-        privacy: { label: "Privacy Policy", href: "/one-day-closer-privacy.html?lang=en" },
-        terms: { label: "Terms of Service", href: "/one-day-closer-terms.html?lang=en" }
+        support: "Support",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service"
       },
       "zh-hans": {
+        free: "免费", shots: ["退休日", "照片与字体", "大字倒数", "小组件"],
         filmLabel: "观看宣传片 · 0:30",
         featuresTitle: "又近一天里有什么",
-        features: ["全屏风景首页，左右滑动看天数、年月日、分钟和秒。", "aA 外观：换照片、字体和颜色，也能用自己的照片。", "大字倒数：月、周、天、秒同屏，可横屏。", "可以只算工作日，并扣除假期天数。", "每日提醒，时间自己定，随时可以关掉。", "桌面、锁屏和待机小组件，用你的照片做背景。", "分享当前画面、分享卡或一句话，也可以把分享卡存到相册。", "可选 iCloud 备份：在设置中手动备份退休日期，换机后用同一个 Apple 账户恢复。"],
-        featuresNote: "无账号、无广告、无内购。你的日期和照片默认留在本机，也可以选择将退休日期备份到 iCloud。内置照片来自 Unsplash。",
+        features: ["全屏风景首页，左右滑动看天数、年月日、分钟和秒。", "aA 外观：换照片、字体和颜色，也能用自己的照片。", "大字倒数：月、周、天、秒同屏，可横屏。", "可以只算工作日，并扣除假期天数。", "每日提醒，时间自己定，随时可以关掉。", "桌面、锁屏和待机小组件，用你的照片做背景。", "分享当前画面、分享卡或一句话，也可以把分享卡存到相册。", "可选 iCloud 备份：在设置中手动备份退休日期和重要日子，换机后用同一个 Apple 账户恢复。"],
+        featuresNote: "支持 10 种语言、最多 5 个重要日子、每年重复与提醒。你的日期和照片默认留在本机，也可以选择将退休日期和重要日子备份到 iCloud。内置照片来自 Unsplash。",
         hero: "又近一天打开就是全屏风景，和离退休还有多久。每天打开，都更近一天。",
         title: "支持与条款",
-        support: { label: "支持", href: "/one-day-closer-support.html?lang=zh-hans" },
-        privacy: { label: "隐私政策", href: "/one-day-closer-privacy.html?lang=zh-hans" },
-        terms: { label: "服务条款", href: "/one-day-closer-terms.html?lang=zh-hans" }
+        support: "支持",
+        privacy: "隐私政策",
+        terms: "服务条款"
       },
       "zh-hant": {
+        free: "免費", shots: ["退休日", "照片與字體", "大字倒數", "小工具"],
         filmLabel: "觀看宣傳片 · 0:30",
         featuresTitle: "又近一天裡有什麼",
-        features: ["全螢幕風景首頁，左右滑動看天數、年月日、分鐘和秒。", "aA 外觀：換照片、字體和顏色，也能用自己的照片。", "大字倒數：月、週、天、秒同屏，可橫向顯示。", "可以只算工作日，並扣除假期天數。", "每日提醒，時間自己定，隨時可以關掉。", "主畫面、鎖定畫面和待機小工具，用你的照片做背景。", "分享目前畫面、分享卡或一句話，也可以把分享卡存到相簿。", "可選 iCloud 備份：在設定中手動備份退休日期，換機後用同一個 Apple 帳號回復。"],
-        featuresNote: "無帳號、無廣告、無內購。你的日期和照片預設留在本機，也可以選擇將退休日期備份到 iCloud。內建照片來自 Unsplash。",
+        features: ["全螢幕風景首頁，左右滑動看天數、年月日、分鐘和秒。", "aA 外觀：換照片、字體和顏色，也能用自己的照片。", "大字倒數：月、週、天、秒同屏，可橫向顯示。", "可以只算工作日，並扣除假期天數。", "每日提醒，時間自己定，隨時可以關掉。", "主畫面、鎖定畫面和待機小工具，用你的照片做背景。", "分享目前畫面、分享卡或一句話，也可以把分享卡存到相簿。", "可選 iCloud 備份：在設定中手動備份退休日期與重要日子，換機後用同一個 Apple 帳號回復。"],
+        featuresNote: "支援 10 種語言、最多 5 個重要日子、每年重複與提醒。你的日期和照片預設留在本機，也可以選擇將退休日期和重要日子備份到 iCloud。內建照片來自 Unsplash。",
         hero: "又近一天打開就是全螢幕風景，和離退休還有多久。每天打開，都更近一天。",
         title: "支援與條款",
-        support: { label: "支援", href: "/one-day-closer-support.html?lang=zh-hant" },
-        privacy: { label: "隱私政策", href: "/one-day-closer-privacy.html?lang=zh-hant" },
-        terms: { label: "服務條款", href: "/one-day-closer-terms.html?lang=zh-hant" }
+        support: "支援",
+        privacy: "隱私政策",
+        terms: "服務條款"
+      },
+      "de": {
+        "free": "Kostenlos",
+        "filmLabel": "Film ansehen · 0:30",
+        "featuresTitle": "Funktionen",
+        "title": "Hilfe und Rechtliches",
+        "support": "Support",
+        "privacy": "Datenschutz",
+        "terms": "Nutzungsbedingungen",
+        "shots": [
+          "Ruhestand",
+          "Foto und Schrift",
+          "Große Anzeige",
+          "Widgets"
+        ],
+        "hero": "Wie viele Tage sind es noch bis zur Rente? Sieh dein Datum und die verbleibende Zeit vor einer Landschaft deiner Wahl.",
+        "features": [
+          "Wische zwischen Tagen, Jahren und Monaten, Minuten oder Sekunden.",
+          "Wähle unter aA aus 24 Landschaften oder nutze dein Foto. Passe Schrift, Farbe und Größe an.",
+          "Monate, Wochen, Tage und Sekunden zusammen, auch im Querformat.",
+          "Zähle nur Montag bis Freitag und ziehe Urlaubstage ab.",
+          "Lege eine tägliche Erinnerung fest.",
+          "Behalte dein Datum auf dem Home- oder Sperrbildschirm und in StandBy im Blick.",
+          "Teile eine Karte oder eine Textzeile.",
+          "Ergänze bis zu fünf wichtige Termine mit eigenen Bildern, jährlicher Wiederholung und Erinnerungen.",
+          "Sichere sie manuell in den Einstellungen. Mit demselben Apple Account kannst du sie beim Start oder in den Einstellungen wiederherstellen. Sichere nach Änderungen erneut. Lokales Löschen behält die Kopie. Lösche sie separat in iCloud über die App."
+        ],
+        "featuresNote": "App und Widgets unterstützen 10 Sprachen. Unter Einstellungen → Sprache kannst du die Sprache ändern. Kein Konto nötig. Persönliche Fotos bleiben auf dem Gerät. Landschaften von Unsplash."
+      },
+      "fr": {
+        "free": "Gratuit",
+        "filmLabel": "Voir la vidéo · 0:30",
+        "featuresTitle": "Fonctionnalités",
+        "title": "Aide et informations légales",
+        "support": "Assistance",
+        "privacy": "Politique de confidentialité",
+        "terms": "Conditions d’utilisation",
+        "shots": [
+          "Retraite",
+          "Photo et police",
+          "Grand affichage",
+          "Widgets"
+        ],
+        "hero": "Combien de jours avant la retraite ? Retrouvez votre date et le temps restant sur un paysage que vous aimez.",
+        "features": [
+          "Balayez pour passer des jours aux années et mois, aux minutes ou aux secondes.",
+          "Dans aA, choisissez parmi 24 paysages ou utilisez une photo. Réglez la police, la taille et la couleur.",
+          "Affichez mois, semaines, jours et secondes ensemble, même en mode paysage.",
+          "Comptez du lundi au vendredi et déduisez vos congés.",
+          "Programmez un rappel quotidien.",
+          "Gardez la date sur l’écran d’accueil, l’écran verrouillé et en mode En veille.",
+          "Partagez une carte ou une ligne de texte.",
+          "Ajoutez jusqu’à cinq dates avec photo, répétition annuelle et rappels.",
+          "Lancez la sauvegarde dans les réglages. Restaurez au démarrage ou dans les réglages avec le même compte Apple. Renouvelez la sauvegarde après modification. L’effacement local conserve la copie iCloud. Supprimez-la séparément dans les réglages de l’app."
+        ],
+        "featuresNote": "L’app et les widgets existent en 10 langues. Choisissez la vôtre dans Réglages → Langue. Aucun compte requis. Vos photos restent sur l’appareil. Paysages Unsplash."
+      },
+      "es": {
+        "free": "Gratis",
+        "filmLabel": "Ver el vídeo · 0:30",
+        "featuresTitle": "Funciones",
+        "title": "Ayuda e información legal",
+        "support": "Soporte",
+        "privacy": "Política de privacidad",
+        "terms": "Condiciones de uso",
+        "shots": [
+          "Jubilación",
+          "Foto y tipografía",
+          "Vista ampliada",
+          "Widgets"
+        ],
+        "hero": "¿Cuántos días faltan para tu jubilación? Consulta la fecha y el tiempo que queda sobre tu paisaje favorito.",
+        "features": [
+          "Desliza para ver días, años y meses, minutos o segundos.",
+          "En aA elige entre 24 paisajes o usa tu foto. Ajusta la letra, el tamaño y el color.",
+          "Consulta meses, semanas, días y segundos a la vez, también en horizontal.",
+          "Cuenta de lunes a viernes y resta tus vacaciones.",
+          "Programa un recordatorio diario.",
+          "Mira la fecha en las pantallas de inicio y de bloqueo y en modo En reposo.",
+          "Comparte una tarjeta o una línea de texto.",
+          "Añade hasta cinco fechas importantes con foto, repetición anual y recordatorios.",
+          "Haz una copia manual en Ajustes. Restáurala al iniciar la app o desde Ajustes con la misma cuenta de Apple. Repite la copia tras los cambios. Borrar datos locales conserva la copia de iCloud. Puedes eliminarla por separado en Ajustes."
+        ],
+        "featuresNote": "La app y los widgets están disponibles en 10 idiomas. Elige el tuyo en Ajustes → Idioma. No necesitas una cuenta. Tus fotos se quedan en el dispositivo. Paisajes de Unsplash."
+      },
+      "it": {
+        "free": "Gratis",
+        "filmLabel": "Guarda il video · 0:30",
+        "featuresTitle": "Funzioni",
+        "title": "Assistenza e informazioni legali",
+        "support": "Assistenza",
+        "privacy": "Informativa sulla privacy",
+        "terms": "Condizioni d’uso",
+        "shots": [
+          "Pensione",
+          "Foto e caratteri",
+          "Vista ingrandita",
+          "Widget"
+        ],
+        "hero": "Quanto manca alla pensione? Guarda la data e i giorni che restano sul tuo paesaggio preferito.",
+        "features": [
+          "Scorri per vedere giorni, anni e mesi, minuti o secondi.",
+          "In aA scegli fra 24 paesaggi o usa una foto. Regola carattere, dimensioni e colore.",
+          "Visualizza insieme mesi, settimane, giorni e secondi, anche in orizzontale.",
+          "Conta dal lunedì al venerdì e sottrai le ferie.",
+          "Imposta un promemoria quotidiano.",
+          "Guarda la data sulla schermata Home, sul blocco schermo o in StandBy.",
+          "Condividi un biglietto o una riga di testo.",
+          "Aggiungi fino a cinque date importanti con foto, ricorrenza annuale e promemoria.",
+          "Avvia il backup manuale nelle impostazioni. Ripristinalo all’avvio o nelle impostazioni con lo stesso Apple Account. Ripeti il backup dopo le modifiche. La cancellazione locale conserva la copia iCloud. Eliminala separatamente nelle impostazioni."
+        ],
+        "featuresNote": "App e widget sono disponibili in 10 lingue. Scegli in Impostazioni → Lingua. Non serve un account. Le tue foto restano sul dispositivo. Paesaggi di Unsplash."
+      },
+      "pt-br": {
+        "free": "Grátis",
+        "filmLabel": "Assistir ao vídeo · 0:30",
+        "featuresTitle": "Recursos",
+        "title": "Suporte e informações legais",
+        "support": "Suporte",
+        "privacy": "Política de privacidade",
+        "terms": "Termos de uso",
+        "shots": [
+          "Aposentadoria",
+          "Foto e fonte",
+          "Exibição ampliada",
+          "Widgets"
+        ],
+        "hero": "Quantos dias faltam para a aposentadoria? Veja a data e o tempo que falta sobre a sua paisagem favorita.",
+        "features": [
+          "Deslize para ver dias, anos e meses, minutos ou segundos.",
+          "Em aA, escolha entre 24 paisagens ou use uma foto sua. Ajuste fonte, tamanho e cor.",
+          "Veja meses, semanas, dias e segundos juntos, inclusive na horizontal.",
+          "Conte de segunda a sexta e desconte as férias.",
+          "Agende um lembrete diário.",
+          "Confira a data na Tela de Início, na Tela Bloqueada e no modo Em Espera.",
+          "Compartilhe um cartão ou uma linha de texto.",
+          "Adicione até cinco datas importantes com foto, repetição anual e lembretes.",
+          "Faça um backup manual em Ajustes. Restaure na abertura ou nos Ajustes com a mesma Conta Apple. Repita o backup após alterações. Apagar dados locais mantém a cópia do iCloud. Para removê-la, use a opção separada nos Ajustes do app."
+        ],
+        "featuresNote": "App e widgets disponíveis em 10 idiomas. Escolha em Ajustes → Idioma. Não é preciso criar uma conta. Suas fotos ficam no aparelho. Paisagens do Unsplash."
+      },
+      "ja": {
+        "free": "無料",
+        "filmLabel": "動画を見る · 0:30",
+        "featuresTitle": "主な機能",
+        "title": "サポートと法的情報",
+        "support": "サポート",
+        "privacy": "プライバシーポリシー",
+        "terms": "利用規約",
+        "shots": [
+          "退職までの日数",
+          "写真とフォント",
+          "大きな数字で表示",
+          "ウィジェット"
+        ],
+        "hero": "退職まで、あと何日？ お気に入りの風景に、退職予定日と残り日数を重ねて表示します。",
+        "features": [
+          "スワイプで日数、年月日、分、秒を切り替えます。",
+          "aA から24枚の風景や自分の写真を選び、文字の種類、色、大きさを調整できます。",
+          "月、週、日、秒を同時に表示。横向きにも対応します。",
+          "月曜から金曜だけを数え、休暇日数を差し引けます。",
+          "毎日好きな時刻に通知を受け取れます。",
+          "ホーム画面、ロック画面、スタンバイで確認できます。",
+          "カードや一行のメッセージで共有できます。",
+          "写真、毎年の繰り返し、通知を設定できる大切な日を最大5件追加できます。",
+          "設定から手動で保存し、同じApple Accountで初回起動時または設定から復元できます。変更後は再度保存してください。端末のデータを消してもiCloudのコピーは残ります。アプリの設定から別途削除できます。"
+        ],
+        "featuresNote": "アプリとウィジェットは10言語に対応。「設定」→「言語」で選べます。登録不要。個人の写真は端末内に保存されます。風景写真は Unsplash 提供です。"
+      },
+      "ko": {
+        "free": "무료",
+        "filmLabel": "영상 보기 · 0:30",
+        "featuresTitle": "주요 기능",
+        "title": "지원 및 법적 정보",
+        "support": "고객 지원",
+        "privacy": "개인정보 처리방침",
+        "terms": "이용 약관",
+        "shots": [
+          "은퇴까지 남은 날",
+          "사진과 글꼴",
+          "큰 숫자 보기",
+          "위젯"
+        ],
+        "hero": "은퇴까지 며칠 남았을까요? 좋아하는 풍경 위에 은퇴일과 남은 일수를 표시합니다.",
+        "features": [
+          "옆으로 쓸어 일수, 연월일, 분, 초를 전환하세요.",
+          "aA에서 풍경 사진 24장이나 내 사진을 고르고 글꼴, 크기, 색상을 조절하세요.",
+          "개월, 주, 일, 초를 한 번에 볼 수 있고 가로 화면도 지원합니다.",
+          "월요일부터 금요일까지 세고 휴가를 뺄 수 있습니다.",
+          "원하는 시간에 매일 알림을 받으세요.",
+          "홈 화면, 잠금 화면, 스탠바이에서 확인하세요.",
+          "카드나 한 줄 메시지로 공유하세요.",
+          "사진, 매년 반복, 알림을 설정할 수 있는 중요한 날을 최대 5개 추가하세요.",
+          "설정에서 직접 백업하고 같은 Apple 계정으로 첫 실행 시 또는 설정에서 복원하세요. 변경 후 다시 백업하세요. 기기 데이터를 지워도 iCloud 사본은 남습니다. 앱 설정에서 별도로 삭제할 수 있습니다."
+        ],
+        "featuresNote": "앱과 위젯은 10개 언어를 지원합니다. 설정 → 언어에서 선택하세요. 가입이 필요 없으며 개인 사진은 기기에만 저장됩니다. 풍경 사진은 Unsplash에서 제공합니다."
       }
     };
-
-    const heroCopy = document.getElementById("hero-copy");
-    const filmLabel = document.getElementById("film-label");
-    const linksTitle = document.getElementById("links-title");
-    const featuresTitle = document.getElementById("features-title");
-    const featuresList = document.getElementById("features-list");
-    const featuresNote = document.getElementById("features-note");
-    const supportLink = document.getElementById("support-link");
-    const privacyLink = document.getElementById("privacy-link");
-    const termsLink = document.getElementById("terms-link");
-    const languageButtons = document.querySelectorAll("#language-switcher [data-lang]");
-
-    function resolveLanguage() {
-      const params = new URLSearchParams(window.location.search);
-      const queryLanguage = params.get("lang");
-      if (contentByLanguage[queryLanguage]) return queryLanguage;
-      return "en";
-    }
-
-    function applyLanguage(language) {
-      const content = contentByLanguage[language];
-      heroCopy.textContent = content.hero;
-      if (filmLabel) filmLabel.textContent = content.filmLabel;
-      linksTitle.textContent = content.title;
-      featuresTitle.textContent = content.featuresTitle;
-      featuresList.replaceChildren(...content.features.map((text) => {
+    const el = id => document.getElementById(id);
+    GoldmereLocale.mount(el("lang-select"), Object.keys(contentByLanguage), code => {
+      const c = contentByLanguage[code];
+      document.querySelector(".eyebrow").textContent = "iPhone & iPad · " + c.free;
+      document.querySelector(".app-icon").alt = "";
+      el("hero-copy").textContent = c.hero;
+      el("film-label").textContent = c.filmLabel;
+      document.querySelector(".film-section").setAttribute("aria-label", c.filmLabel);
+      document.querySelector(".film-trigger").setAttribute("aria-label", c.filmLabel);
+      document.querySelector(".film-trigger img").alt = "";
+      document.querySelector("[data-film-embed]").dataset.filmTitle = c.filmLabel;
+      document.querySelector(".shot-gallery").setAttribute("aria-label", c.featuresTitle);
+      document.querySelectorAll(".shot-card img").forEach((img, i) => img.alt = c.shots[i]);
+      el("features-title").textContent = c.featuresTitle;
+      el("features-list").replaceChildren(...c.features.map(text => {
         const item = document.createElement("li");
         item.textContent = text;
         return item;
       }));
-      featuresNote.textContent = content.featuresNote;
-      supportLink.href = content.support.href;
-      supportLink.textContent = content.support.label;
-      privacyLink.href = content.privacy.href;
-      privacyLink.textContent = content.privacy.label;
-      termsLink.href = content.terms.href;
-      termsLink.textContent = content.terms.label;
-
-      languageButtons.forEach((button) => {
-        button.classList.toggle("active", button.dataset.lang === language);
-      });
-
-      const url = new URL(window.location.href);
-      url.searchParams.set("lang", language);
-      window.history.replaceState({}, "", url);
-    }
-
-    languageButtons.forEach((button) => {
-      button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+      el("features-note").textContent = c.featuresNote;
+      el("links-title").textContent = c.title;
+      for (const key of ["support", "privacy", "terms"]) el(key + "-link").textContent = c[key];
+      return { title: "One Day Closer · " + c.shots[0] + " | Goldmere", description: c.hero };
     });
-
-    applyLanguage(resolveLanguage());
   </script>
 </body>
 </html>

@@ -7,19 +7,26 @@
   <title>One Day Closer Privacy Policy | Goldmere</title>
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="alternate" hreflang="en" href="https://goldmere.app/one-day-closer-privacy.html?lang=en" />
+  <link rel="alternate" hreflang="zh-hans" href="https://goldmere.app/one-day-closer-privacy.html?lang=zh-hans" />
+  <link rel="alternate" hreflang="zh-hant" href="https://goldmere.app/one-day-closer-privacy.html?lang=zh-hant" />
+  <link rel="alternate" hreflang="de" href="https://goldmere.app/one-day-closer-privacy.html?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://goldmere.app/one-day-closer-privacy.html?lang=fr" />
+  <link rel="alternate" hreflang="es" href="https://goldmere.app/one-day-closer-privacy.html?lang=es" />
+  <link rel="alternate" hreflang="it" href="https://goldmere.app/one-day-closer-privacy.html?lang=it" />
+  <link rel="alternate" hreflang="pt-br" href="https://goldmere.app/one-day-closer-privacy.html?lang=pt-br" />
+  <link rel="alternate" hreflang="ja" href="https://goldmere.app/one-day-closer-privacy.html?lang=ja" />
+  <link rel="alternate" hreflang="ko" href="https://goldmere.app/one-day-closer-privacy.html?lang=ko" />
+  <link rel="alternate" hreflang="x-default" href="https://goldmere.app/one-day-closer-privacy.html" />
 </head>
 <body>
   <main>
-    <a class="back-link" href="/apps/one-day-closer/">← Back to One Day Closer</a>
-    <div class="meta-row" id="language-switcher">
-      <button class="pill active" type="button" data-lang="en">English</button>
-      <button class="pill" type="button" data-lang="zh-hans">简体中文</button>
-      <button class="pill" type="button" data-lang="zh-hant">繁體中文</button>
-    </div>
+    <a data-localize class="back-link" href="/apps/one-day-closer/">← One Day Closer</a>
+    <select id="lang-select" class="pill" aria-label="Language"><option>English</option></select>
     <div class="legal tab-shell">
-      <section class="tab-panel" data-panel="en">
+      <section class="tab-panel" lang="en" data-panel="en">
         <h2>Privacy Policy</h2>
-        <p>Last updated: November 24, 2026</p>
+        <p class="updated">Last updated: December 29, 2026</p>
         <p>One Day Closer is provided by Goldmere.</p>
         <h3>How the App Works</h3>
         <p>One Day Closer shows how long until you retire, over a full-screen landscape photo. You set a retirement date, and the app counts the days, optionally counting workdays only and taking off your vacation days. You can also add widgets, set a daily reminder, and share a card.</p>
@@ -31,7 +38,7 @@
         </ul>
         <p>This information is stored on your device by default. The app shares data with its widgets through a private app group. You can use the countdown without creating an app account.</p>
         <h3>Optional iCloud Backup</h3>
-        <p>Starting with version 2.1.0, you can choose Back Up to iCloud in Settings to save a copy of your retirement date in your private iCloud database. The backup contains only the retirement date and a backup format version. You can restore it on a device signed in to iCloud with the same Apple Account. Changing the date on your device does not update the backup automatically.</p>
+        <p>In Settings you can manually back up your retirement date, backup format version and important dates to your private iCloud database. Important dates include names, categories, dates, repeats, reminders and built-in appearance settings. Personal photos are excluded. Restore with the same Apple Account. Back up again after changes.</p>
         <p>Apple stores the backup in your iCloud account, and Goldmere cannot read it. Clear Data on This Device keeps the iCloud copy. To remove that copy, choose Delete iCloud Backup.</p>
         <h3>Your Photos</h3>
         <p>If you use your own photo as a background, you pick it with the iOS photo picker. The app does not ask for access to your photo library and sees only the photo you pick. A copy of that photo is kept only on your device, for the home screen and widgets. It is never uploaded. Picking another photo of your own replaces it, and clearing data on this device in Settings removes it.</p>
@@ -44,14 +51,15 @@
         <p>The released app uses a third-party crash reporting service (Sentry) to collect crash reports and basic diagnostic information (such as app version, device model, and operating system) so we can fix problems and improve stability. This data is not linked to your identity and is not used to track you.</p>
         <h3>Product Analytics</h3>
         <p>The app uses Firebase Analytics to understand aggregated product use: whether onboarding finished, whether a goal save succeeded, the result of a share, which time format was selected, and the outcome of an iCloud backup, restore or deletion. These events contain only fixed labels. They do not include your birth date, retirement date, photos, or any text you enter. Firebase Analytics here does not use an advertising identifier and is not used to track you across other companies' apps.</p>
+        <p>These events also cover widget configuration status, not widget views. Important dates are stored locally by default. You can also enable local reminders for these dates. If you send feedback, your message and optional email address may be sent through Sentry.</p>
         <h3>Data Sharing</h3>
         <p>We do not sell your personal information. Diagnostic data is processed by the crash reporting provider. Product interaction events are processed by Firebase Analytics. All network transport uses standard HTTPS/TLS.</p>
         <h3>Contact</h3>
         <p>If you have privacy questions, contact <a href="mailto:support@goldmere.app">support@goldmere.app</a>.</p>
       </section>
-      <section class="tab-panel hidden" data-panel="zh-hans">
+      <section class="tab-panel hidden" lang="zh-hans" data-panel="zh-hans">
         <h2>隐私政策</h2>
-        <p>最后更新：2026 年 11 月 24 日</p>
+        <p class="updated">最后更新：2026 年 12 月 29 日</p>
         <p>又近一天由 Goldmere 提供。</p>
         <h3>应用功能说明</h3>
         <p>又近一天在全屏风景照片上，显示离退休还有多久。您设置一个退休日期，应用会计算剩余天数，也可以只算工作日并扣除假期天数。您还可以添加小组件、设置每日提醒和分享卡片。</p>
@@ -63,7 +71,7 @@
         </ul>
         <p>这些信息默认保存在您的设备上。应用通过私有的 App Group 与自己的小组件共享数据。使用倒数功能无需注册应用账户。</p>
         <h3>可选的 iCloud 备份</h3>
-        <p>从 2.1.0 版本起，您可以在设置中选择「备份到 iCloud」，将退休日期保存到您自己的 iCloud 私有数据库。备份只包含退休日期和备份格式版本。使用同一个 Apple 账户登录 iCloud 后，即可在设备上恢复。修改本机的退休日期后，需要再次手动备份才会更新云端副本。</p>
+        <p>在设置中可以手动将退休日期、备份格式版本和重要日子保存到私人 iCloud 数据库。重要日子包括名称、类别、日期、重复、提醒和内置外观设置，不含个人照片。用同一 Apple 账户恢复。修改后需重新备份。</p>
         <p>备份由 Apple 存放在您的 iCloud 账户中，Goldmere 无法读取。「清除本机数据」会保留 iCloud 副本。如需移除该副本，请选择「删除 iCloud 备份」。</p>
         <h3>您的照片</h3>
         <p>如果您用自己的照片做背景，照片通过 iOS 系统的照片选择器选取。应用不申请访问您的相册，只能拿到您选中的那一张。这张照片的副本只保存在本机，供首页和小组件使用，不会上传。换一张自己的照片会替换它，在设置中清除本机数据会删除它。</p>
@@ -76,14 +84,15 @@
         <p>正式发布的应用使用第三方崩溃分析服务（Sentry）收集崩溃报告和基础诊断信息（例如应用版本、设备型号、操作系统），以便我们修复问题、提升稳定性。这些数据不会与您的身份关联，也不会用于追踪您。</p>
         <h3>产品使用统计</h3>
         <p>应用使用 Firebase Analytics 了解汇总后的产品使用情况：引导是否完成、目标是否保存成功、分享结果、选择的时间格式，以及 iCloud 备份、恢复或删除的结果。这些事件只包含固定标签，不包含您的出生日期、退休日期、照片或您输入的文字。此处的 Firebase Analytics 不使用广告标识，也不会跨其他公司的应用追踪您。</p>
+        <p>统计也包括小组件配置状态，不代表浏览次数。重要日子默认保存在本机，也可以开启本地提醒。主动提交反馈时，留言和选填邮箱可能通过 Sentry 发送。</p>
         <h3>数据共享</h3>
         <p>我们不会出售您的个人信息。诊断数据由崩溃分析服务处理。产品交互事件由 Firebase Analytics 处理。所有网络传输均使用标准 HTTPS/TLS。</p>
         <h3>联系我们</h3>
         <p>如果您对隐私政策有疑问，请联系 <a href="mailto:support@goldmere.app">support@goldmere.app</a>。</p>
       </section>
-      <section class="tab-panel hidden" data-panel="zh-hant">
+      <section class="tab-panel hidden" lang="zh-hant" data-panel="zh-hant">
         <h2>隱私政策</h2>
-        <p>最後更新：2026 年 11 月 24 日</p>
+        <p class="updated">最後更新：2026 年 12 月 29 日</p>
         <p>又近一天由 Goldmere 提供。</p>
         <h3>應用功能說明</h3>
         <p>又近一天在全螢幕風景照片上，顯示離退休還有多久。您設定一個退休日期，應用會計算剩餘天數，也可以只算工作日並扣除假期天數。您還可以新增小工具、設定每日提醒和分享卡片。</p>
@@ -95,7 +104,7 @@
         </ul>
         <p>這些資料預設儲存在您的裝置上。應用程式透過私有的 App Group 與自己的小工具共享資料。使用倒數功能無須註冊應用程式帳號。</p>
         <h3>可選的 iCloud 備份</h3>
-        <p>從 2.1.0 版本起，您可以在設定中選擇備份到 iCloud，將退休日期儲存到您自己的 iCloud 私有資料庫。備份只包含退休日期和備份格式版本。使用同一個 Apple 帳號登入 iCloud 後，即可在裝置上回復。修改裝置上的退休日期後，需要再次手動備份才會更新雲端副本。</p>
+        <p>在設定中可手動將退休日期、備份格式版本及重要日子儲存到私人 iCloud 資料庫。重要日子包含名稱、類別、日期、重複、提醒及內建外觀設定，不含個人照片。使用相同 Apple 帳號回復。變更後需重新備份。</p>
         <p>備份由 Apple 儲存在您的 iCloud 帳號中，Goldmere 無法讀取。清除裝置上的資料會保留 iCloud 副本。如需移除該副本，請選擇刪除 iCloud 備份。</p>
         <h3>您的照片</h3>
         <p>如果您用自己的照片做背景，照片透過 iOS 系統的照片選擇器選取。應用不申請存取您的相簿，只能取得您選中的那一張。這張照片的副本只儲存在本機，供首頁和小工具使用，不會上傳。換一張自己的照片會取代它，在設定中清除裝置上的資料會刪除它。</p>
@@ -108,51 +117,127 @@
         <p>正式發布的應用使用第三方崩潰分析服務（Sentry）收集崩潰報告與基礎診斷資訊（例如應用版本、裝置型號、作業系統），以便我們修復問題、提升穩定性。這些資料不會與您的身分關聯，也不會用於追蹤您。</p>
         <h3>產品使用統計</h3>
         <p>應用使用 Firebase Analytics 了解匯總後的產品使用情況：引導是否完成、目標是否儲存成功、分享結果、選擇的時間格式，以及 iCloud 備份、回復或刪除的結果。這些事件只包含固定標籤，不包含您的出生日期、退休日期、照片或您輸入的文字。此處的 Firebase Analytics 不使用廣告識別碼，也不會跨其他公司的應用追蹤您。</p>
+        <p>統計也包含小工具設定狀態，不代表瀏覽次數。重要日子預設保存在裝置上，也可以開啟本機提醒。主動提交意見時，留言與選填信箱可能透過 Sentry 傳送。</p>
         <h3>資料共享</h3>
         <p>我們不會出售您的個人資訊。診斷資料由崩潰分析服務處理。產品互動事件由 Firebase Analytics 處理。所有網路傳輸均使用標準 HTTPS/TLS。</p>
         <h3>聯絡我們</h3>
         <p>如果您對隱私政策有疑問，請聯絡 <a href="mailto:support@goldmere.app">support@goldmere.app</a>。</p>
       </section>
+      <section class="tab-panel hidden" lang="de" data-panel="de">
+        <h2>Datenschutz</h2>
+        <p class="updated"><time datetime="2026-12-29">2026-12-29</time></p>
+        <h3>Daten auf dem Gerät</h3>
+        <p>Goldmere bietet One Day Closer für deine persönliche Zeitrechnung an. Rentendatum, wichtige Termine, Anzeige, Zählweise, Erinnerungen und ältere Angaben zu Geburt und Arbeitsbeginn bleiben standardmäßig lokal. Eine private App-Gruppe verbindet App und Widgets. Kein Konto nötig.</p>
+        <h3>iCloud</h3>
+        <p>Die freiwillige Sicherung in deiner privaten iCloud-Datenbank enthält Rentendatum, Formatversion und wichtige Termine mit Namen, Kategorien, Daten, Wiederholungen, Erinnerungen und integrierten Darstellungsoptionen. Goldmere kann sie nicht lesen. Eigene Fotos sind ausgeschlossen. Sichere sie manuell in den Einstellungen. Mit demselben Apple Account kannst du sie beim Start oder in den Einstellungen wiederherstellen. Sichere nach Änderungen erneut. Lokales Löschen behält die Kopie. Lösche sie separat in iCloud über die App.</p>
+        <h3>Fotos und Mitteilungen</h3>
+        <p>Die iOS-Auswahl gibt nur dein gewähltes Foto frei. Die lokale Kopie für App und Widgets wird nicht hochgeladen. Du kannst sie ersetzen oder durch Löschen lokaler Daten entfernen. Für Karten genügt Schreibzugriff. Ohne ihn kannst du anders teilen. Die mitgelieferten Bilder unter Unsplash-Lizenz funktionieren offline. Quellen stehen unter „Über“. Erinnerungen werden lokal erstellt. Erst beim Aktivieren wird um Erlaubnis gebeten. Inhalte werden nicht übertragen. Abschalten ist in App oder iOS möglich.</p>
+        <h3>Diagnose und Feedback</h3>
+        <p>Sentry verarbeitet Absturzberichte, App-Version, Gerät und Betriebssystem zur Fehlerbehebung, ohne Zuordnung zu deiner Identität oder Tracking. Freiwilliges Feedback kann über Sentry mit deiner Nachricht und optionaler E-Mail-Adresse übermittelt werden.</p>
+        <h3>Nutzung und Weitergabe</h3>
+        <p>Firebase Analytics verarbeitet feste Ereignisse zu Einrichtung, Speichern, Teilen, Anzeige, Sicherung und Widget-Status. Keine persönlichen Datumsangaben, Fotos oder Eingabetexte, keine Werbe-ID oder Verfolgung über fremde Apps hinweg. Wir verkaufen keine personenbezogenen Daten. Übertragung per HTTPS/TLS.</p>
+        <h3>Kontakt</h3>
+        <p><a href="mailto:support@goldmere.app">support@goldmere.app</a></p>
+      </section>
+      <section class="tab-panel hidden" lang="fr" data-panel="fr">
+        <h2>Politique de confidentialité</h2>
+        <p class="updated"><time datetime="2026-12-29">2026-12-29</time></p>
+        <h3>Données sur l’appareil</h3>
+        <p>Goldmere propose One Day Closer pour suivre le temps avant la retraite. Par défaut, les dates, les réglages d’affichage et de calcul, les rappels et les éventuelles dates de naissance et de début de carrière restent sur l’appareil. Un groupe privé relie l’app et les widgets. Aucun compte requis.</p>
+        <h3>iCloud</h3>
+        <p>La sauvegarde facultative dans votre base iCloud privée comprend la date de retraite, la version du format et les dates importantes avec noms, catégories, dates, répétitions, rappels et styles intégrés. Goldmere ne peut pas la lire. Les photos personnelles en sont exclues. Lancez la sauvegarde dans les réglages. Restaurez au démarrage ou dans les réglages avec le même compte Apple. Renouvelez la sauvegarde après modification. L’effacement local conserve la copie iCloud. Supprimez-la séparément dans les réglages de l’app.</p>
+        <h3>Photos et notifications</h3>
+        <p>Le sélecteur iOS ne donne accès qu’à la photo choisie. La copie locale pour l’app et les widgets n’est jamais envoyée. Remplacez-la ou effacez les données locales. Enregistrer une carte nécessite seulement le droit d’ajouter des photos. Sinon, le partage reste possible. Les paysages sous licence Unsplash sont fournis hors ligne et crédités dans À propos. Les rappels sont créés localement, sans transmission du texte. L’autorisation est demandée à l’activation. Désactivez-les dans l’app ou iOS.</p>
+        <h3>Diagnostic et commentaires</h3>
+        <p>Sentry traite les rapports de plantage, la version de l’app, le modèle et le système pour améliorer la stabilité, sans lien avec votre identité ni suivi. Les commentaires volontaires peuvent transmettre à Sentry votre message et votre adresse e-mail facultative.</p>
+        <h3>Utilisation et partage</h3>
+        <p>Firebase Analytics traite des événements prédéfinis sur la configuration, l’enregistrement, le partage, l’affichage, la sauvegarde et l’état des widgets. Aucune date personnelle, photo ou saisie libre, aucun identifiant publicitaire ni suivi entre apps d’autres sociétés. Nous ne vendons pas vos données personnelles. Transfert par HTTPS/TLS.</p>
+        <h3>Contact</h3>
+        <p><a href="mailto:support@goldmere.app">support@goldmere.app</a></p>
+      </section>
+      <section class="tab-panel hidden" lang="es" data-panel="es">
+        <h2>Política de privacidad</h2>
+        <p class="updated"><time datetime="2026-12-29">2026-12-29</time></p>
+        <h3>Datos en el dispositivo</h3>
+        <p>Goldmere ofrece One Day Closer para contar los días hasta la jubilación. Las fechas, los ajustes de aspecto y cálculo, los recordatorios y las fechas antiguas de nacimiento e inicio laboral se guardan localmente por defecto. La app y los widgets comparten un grupo privado. No hace falta crear una cuenta.</p>
+        <h3>iCloud</h3>
+        <p>La copia opcional en tu base privada de iCloud incluye la fecha de jubilación, la versión del formato y las fechas importantes con nombres, categorías, fechas, repeticiones, avisos y estilos integrados. Goldmere no puede leerla. No incluye fotos personales. Haz una copia manual en Ajustes. Restáurala al iniciar la app o desde Ajustes con la misma cuenta de Apple. Repite la copia tras los cambios. Borrar datos locales conserva la copia de iCloud. Puedes eliminarla por separado en Ajustes.</p>
+        <h3>Fotos y notificaciones</h3>
+        <p>El selector de iOS solo permite ver la foto elegida. La copia local para la app y los widgets nunca se sube. Puedes reemplazarla o borrar los datos locales. Guardar tarjetas solo requiere permiso para añadir fotos. Si lo deniegas, puedes compartir por otros medios. Los paisajes con licencia de Unsplash se incluyen sin conexión y se acreditan en Acerca de. Los avisos se generan en el dispositivo sin transmitir el texto. Se pide permiso al activarlos. Puedes desactivarlos en la app o en iOS.</p>
+        <h3>Diagnóstico y comentarios</h3>
+        <p>Sentry procesa informes de fallos, versión de la app, modelo y sistema para mejorar la estabilidad, sin asociarlos a tu identidad ni rastrearte. Si envías comentarios, Sentry puede recibir tu mensaje y tu correo opcional.</p>
+        <h3>Uso y comunicación de datos</h3>
+        <p>Firebase Analytics procesa eventos predefinidos de configuración, guardado, uso compartido, visualización, copias y estado de los widgets. No incluyen fechas personales, fotos ni texto introducido. No se usa un identificador publicitario ni se rastrea tu actividad en apps de otras empresas. No vendemos datos personales. Transmisión por HTTPS/TLS.</p>
+        <h3>Contacto</h3>
+        <p><a href="mailto:support@goldmere.app">support@goldmere.app</a></p>
+      </section>
+      <section class="tab-panel hidden" lang="it" data-panel="it">
+        <h2>Informativa sulla privacy</h2>
+        <p class="updated"><time datetime="2026-12-29">2026-12-29</time></p>
+        <h3>Dati sul dispositivo</h3>
+        <p>Goldmere offre One Day Closer per contare i giorni alla pensione. Date, preferenze di aspetto e calcolo, promemoria ed eventuali date di nascita e inizio lavoro precedenti restano sul dispositivo per impostazione predefinita. App e widget usano un gruppo privato. Non serve un account.</p>
+        <h3>iCloud</h3>
+        <p>Il backup facoltativo nel database iCloud privato include data di pensionamento, versione del formato e date importanti con nomi, categorie, date, ricorrenze, promemoria e stili integrati. Goldmere non può leggerlo. Le foto personali sono escluse. Avvia il backup manuale nelle impostazioni. Ripristinalo all’avvio o nelle impostazioni con lo stesso Apple Account. Ripeti il backup dopo le modifiche. La cancellazione locale conserva la copia iCloud. Eliminala separatamente nelle impostazioni.</p>
+        <h3>Foto e notifiche</h3>
+        <p>Il selettore iOS mostra all’app solo la foto scelta. La copia locale per app e widget non viene caricata online. Puoi sostituirla o cancellare i dati locali. Per salvare un biglietto basta il permesso di aggiungere foto. In alternativa puoi condividerlo in altri modi. I paesaggi con licenza Unsplash sono inclusi offline con crediti in Informazioni. I promemoria sono locali, senza invio del testo. Il permesso è richiesto all’attivazione. Puoi disattivarli nell’app o in iOS.</p>
+        <h3>Diagnostica e feedback</h3>
+        <p>Sentry elabora segnalazioni di arresti anomali, versione dell’app, modello e sistema per migliorare la stabilità, senza collegarli alla tua identità o tracciarti. Se invii un feedback, Sentry può ricevere il messaggio e l’eventuale email.</p>
+        <h3>Uso e condivisione</h3>
+        <p>Firebase Analytics elabora eventi predefiniti su configurazione, salvataggio, condivisione, visualizzazione, backup e stato dei widget. Non includono date personali, foto o testo inserito. Nessun identificatore pubblicitario o tracciamento tra app di altre aziende. Non vendiamo dati personali. Trasmissione tramite HTTPS/TLS.</p>
+        <h3>Contatti</h3>
+        <p><a href="mailto:support@goldmere.app">support@goldmere.app</a></p>
+      </section>
+      <section class="tab-panel hidden" lang="pt-br" data-panel="pt-br">
+        <h2>Política de privacidade</h2>
+        <p class="updated"><time datetime="2026-12-29">2026-12-29</time></p>
+        <h3>Dados no aparelho</h3>
+        <p>A Goldmere oferece o One Day Closer para contar os dias até a aposentadoria. Por padrão, datas, preferências de aparência e cálculo, lembretes e eventuais datas de nascimento e início de carreira antigas ficam no aparelho. O app e os widgets usam um grupo privado. Não é preciso ter uma conta.</p>
+        <h3>iCloud</h3>
+        <p>O backup opcional no banco privado do iCloud inclui data de aposentadoria, versão do formato e datas importantes com nomes, categorias, datas, repetições, lembretes e estilos integrados. A Goldmere não pode ler a cópia. Fotos pessoais ficam de fora. Faça um backup manual em Ajustes. Restaure na abertura ou nos Ajustes com a mesma Conta Apple. Repita o backup após alterações. Apagar dados locais mantém a cópia do iCloud. Para removê-la, use a opção separada nos Ajustes do app.</p>
+        <h3>Fotos e notificações</h3>
+        <p>O seletor do iOS só dá acesso à foto escolhida. A cópia local para o app e os widgets nunca é enviada. Você pode substituí-la ou apagar os dados locais. Salvar cartões requer apenas permissão para adicionar fotos. Sem ela, ainda é possível compartilhar de outras formas. As paisagens sob licença do Unsplash funcionam offline, com créditos em Sobre. Lembretes são gerados localmente sem enviar o texto. A permissão é solicitada ao ativá-los. Desative no app ou no iOS.</p>
+        <h3>Diagnóstico e feedback</h3>
+        <p>O Sentry processa relatórios de falhas, versão do app, modelo e sistema para melhorar a estabilidade, sem vincular os dados à sua identidade nem rastrear você. Ao enviar feedback, sua mensagem e o e-mail opcional podem ser enviados pelo Sentry.</p>
+        <h3>Uso e compartilhamento</h3>
+        <p>O Firebase Analytics processa eventos predefinidos de configuração, salvamento, compartilhamento, exibição, backup e estado dos widgets. Não incluem datas pessoais, fotos ou textos digitados. Não usamos identificador de publicidade nem rastreamos você em apps de outras empresas. Não vendemos dados pessoais. Transmissão por HTTPS/TLS.</p>
+        <h3>Contato</h3>
+        <p><a href="mailto:support@goldmere.app">support@goldmere.app</a></p>
+      </section>
+      <section class="tab-panel hidden" lang="ja" data-panel="ja">
+        <h2>プライバシーポリシー</h2>
+        <p class="updated"><time datetime="2026-12-29">2026-12-29</time></p>
+        <h3>端末内のデータ</h3>
+        <p>Goldmere が提供する One Day Closer は退職までの日数を表示します。日付、表示と計算の設定、通知、旧版で入力した生年月日や就業開始日は通常端末内に保存されます。アプリとウィジェットは非公開のアプリグループで共有します。登録は不要です。</p>
+        <h3>iCloud</h3>
+        <p>任意のiCloudバックアップは非公開データベースに退職日、形式のバージョン、大切な日の名前、分類、日付、繰り返し、通知、内蔵の表示設定を保存します。Goldmere は読み取れません。個人の写真は含みません。 設定から手動で保存し、同じApple Accountで初回起動時または設定から復元できます。変更後は再度保存してください。端末のデータを消してもiCloudのコピーは残ります。アプリの設定から別途削除できます。</p>
+        <h3>写真と通知</h3>
+        <p>iOSの写真選択画面で選んだ写真だけにアクセスします。アプリとウィジェット用の端末内コピーはアップロードされません。差し替えや端末データの消去で削除できます。カードの保存には写真の追加のみ許可を求めます。拒否しても他の方法で共有できます。Unsplash ライセンスの風景は同梱され、通信不要です。出典は「このアプリについて」にあります。通知は端末内で作成し、本文は送信しません。有効にした時だけ許可を求め、アプリまたはiOSで停止できます。</p>
+        <h3>診断とフィードバック</h3>
+        <p>安定性向上のため Sentry がクラッシュ報告、アプリのバージョン、機種、OSを処理します。本人との関連付けや追跡は行いません。任意のフィードバックでは本文と入力したメールアドレスが Sentry 経由で送られる場合があります。</p>
+        <h3>利用状況とデータ共有</h3>
+        <p>Firebase Analytics は初期設定、保存、共有、表示、バックアップ、ウィジェットの設定状態を定型イベントで集計します。個人の日付、写真、入力文は含みません。広告識別子は使わず他社アプリをまたいだ追跡もしません。個人情報を販売しません。通信は HTTPS/TLS を使用します。</p>
+        <h3>お問い合わせ</h3>
+        <p><a href="mailto:support@goldmere.app">support@goldmere.app</a></p>
+      </section>
+      <section class="tab-panel hidden" lang="ko" data-panel="ko">
+        <h2>개인정보 처리방침</h2>
+        <p class="updated"><time datetime="2026-12-29">2026-12-29</time></p>
+        <h3>기기에 저장되는 데이터</h3>
+        <p>Goldmere의 One Day Closer는 은퇴까지 남은 날을 보여 줍니다. 날짜, 화면과 계산 설정, 알림, 이전 버전에서 입력한 생일과 입사일은 기본적으로 기기에 저장됩니다. 앱과 위젯은 비공개 앱 그룹을 사용합니다. 가입이 필요 없습니다.</p>
+        <h3>iCloud</h3>
+        <p>선택 사항인 iCloud 백업에는 비공개 데이터베이스에 은퇴일, 형식 버전, 중요한 날의 이름, 분류, 날짜, 반복, 알림과 내장 스타일이 저장됩니다. Goldmere는 읽을 수 없으며 개인 사진은 포함되지 않습니다. 설정에서 직접 백업하고 같은 Apple 계정으로 첫 실행 시 또는 설정에서 복원하세요. 변경 후 다시 백업하세요. 기기 데이터를 지워도 iCloud 사본은 남습니다. 앱 설정에서 별도로 삭제할 수 있습니다.</p>
+        <h3>사진 및 알림</h3>
+        <p>iOS 사진 선택기로 선택한 사진만 볼 수 있습니다. 앱과 위젯용 기기 사본은 업로드하지 않습니다. 교체하거나 기기 데이터를 지워 삭제할 수 있습니다. 카드 저장 시 사진 추가 권한만 요청합니다. 거절해도 다른 방식으로 공유할 수 있습니다. Unsplash 라이선스 사진은 앱에 포함되어 통신이 필요 없으며 출처는 앱 정보에서 확인할 수 있습니다. 알림은 기기에서 만들고 내용을 전송하지 않습니다. 켤 때만 권한을 요청하며 앱이나 iOS에서 끌 수 있습니다.</p>
+        <h3>진단 및 피드백</h3>
+        <p>안정성 개선을 위해 Sentry가 충돌 보고서, 앱 버전, 기종, 운영체제를 처리합니다. 신원과 연결하거나 추적하지 않습니다. 자발적으로 보낸 피드백 내용과 선택 입력한 이메일은 Sentry를 통해 전송될 수 있습니다.</p>
+        <h3>사용 분석 및 공유</h3>
+        <p>Firebase Analytics는 초기 설정, 저장, 공유, 표시, 백업, 위젯 설정 상태를 정해진 이벤트로 집계합니다. 개인 날짜, 사진, 입력한 글은 포함하지 않습니다. 광고 식별자를 사용하거나 타사 앱 간 추적을 하지 않습니다. 개인정보를 판매하지 않습니다. HTTPS/TLS로 전송합니다.</p>
+        <h3>문의</h3>
+        <p><a href="mailto:support@goldmere.app">support@goldmere.app</a></p>
+      </section>
     </div>
   </main>
-  <script>
-    const languageButtons = document.querySelectorAll("#language-switcher [data-lang]");
-    const panels = document.querySelectorAll("[data-panel]");
-    const hashLanguageMap = {
-      "#english": "en",
-      "#zh-hans": "zh-hans",
-      "#zh-hant": "zh-hant"
-    };
-
-    function resolveLanguage() {
-      const params = new URLSearchParams(window.location.search);
-      const queryLanguage = params.get("lang");
-      if (queryLanguage === "en" || queryLanguage === "zh-hans" || queryLanguage === "zh-hant") {
-        return queryLanguage;
-      }
-      return hashLanguageMap[window.location.hash] || "en";
-    }
-
-    function applyLanguage(language) {
-      languageButtons.forEach((button) => {
-        button.classList.toggle("active", button.dataset.lang === language);
-      });
-
-      panels.forEach((panel) => {
-        panel.classList.toggle("hidden", panel.dataset.panel !== language);
-      });
-
-      const url = new URL(window.location.href);
-      url.searchParams.set("lang", language);
-      url.hash = "";
-      window.history.replaceState({}, "", url);
-    }
-
-    languageButtons.forEach((button) => {
-      button.addEventListener("click", () => applyLanguage(button.dataset.lang));
-    });
-
-    applyLanguage(resolveLanguage());
-  </script>
+  <script src="/assets/i18n/locale.js"></script>
+  <script src="/assets/i18n/panels.js"></script>
 </body>
 </html>

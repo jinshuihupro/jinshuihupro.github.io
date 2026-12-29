@@ -162,6 +162,8 @@ h1, h2, .section-title { font-family: var(--serif); font-weight: 600; letter-spa
   font-weight: 600;
   text-decoration: none;
 }
+select.pill { max-width: 100%; min-height: 44px; cursor: pointer; font-family: inherit; }
+.legal.tab-shell { overflow-wrap: anywhere; }
 button.pill { appearance: none; -webkit-appearance: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
 .pill:hover { border-color: var(--gold); }
 .pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }

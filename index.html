@@ -130,6 +130,7 @@
       pointer-events: none;
     }
     .lang-select {
+      max-width: 42vw;
       appearance: none;
       -webkit-appearance: none;
       padding: 7px 26px 7px 12px;
@@ -716,7 +717,19 @@
       .spot-shot.back { transform: translateX(-56px) translateY(12px) rotate(-6deg) scale(0.92); }
       .spot-shot.front { transform: translateX(40px) translateY(-6px) rotate(4deg); }
     }
+    .hero h1, .app-tagline, .section-title { overflow-wrap: anywhere; }
   </style>
+  <link rel="alternate" hreflang="en" href="https://goldmere.app/?lang=en" />
+  <link rel="alternate" hreflang="zh-hans" href="https://goldmere.app/?lang=zh-hans" />
+  <link rel="alternate" hreflang="zh-hant" href="https://goldmere.app/?lang=zh-hant" />
+  <link rel="alternate" hreflang="de" href="https://goldmere.app/?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://goldmere.app/?lang=fr" />
+  <link rel="alternate" hreflang="es" href="https://goldmere.app/?lang=es" />
+  <link rel="alternate" hreflang="it" href="https://goldmere.app/?lang=it" />
+  <link rel="alternate" hreflang="pt-br" href="https://goldmere.app/?lang=pt-br" />
+  <link rel="alternate" hreflang="ja" href="https://goldmere.app/?lang=ja" />
+  <link rel="alternate" hreflang="ko" href="https://goldmere.app/?lang=ko" />
+  <link rel="alternate" hreflang="x-default" href="https://goldmere.app/" />
 </head>
 <body>
   <div class="wrap">
@@ -761,7 +774,7 @@
         <a class="orbit-app orbit-1" href="/apps/pictailor/"><img src="/assets/icons/pictailor.png" alt="" /><span>PicTailor</span></a>
         <a class="orbit-app orbit-2" href="/apps/click-cast/"><img src="/assets/icons/click-cast.png" alt="" /><span>Click Cast</span></a>
         <a class="orbit-app orbit-3" href="/apps/longview/"><img src="/assets/icons/longview.png" alt="" /><span>Longview</span></a>
-        <a class="orbit-app orbit-4" href="/apps/one-day-closer/"><img src="/assets/icons/one-day-closer.png" alt="" /><span>One Day Closer</span></a>
+        <a data-localize class="orbit-app orbit-4" href="/apps/one-day-closer/"><img src="/assets/icons/one-day-closer.png" alt="" /><span>One Day Closer</span></a>
         <a class="orbit-app orbit-5" href="/apps/portrait-studio/"><img src="/assets/icons/portrait-studio.png" alt="" /><span>Portrait Studio</span></a>
       </div>
     </section>
@@ -859,12 +872,12 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
                 <span id="odc-film">Watch film</span>
               </a>
-              <a class="btn btn-ghost" href="/apps/one-day-closer/" data-i18n="learnMore">Learn more</a>
+              <a data-localize class="btn btn-ghost" href="/apps/one-day-closer/" data-i18n="learnMore">Learn more</a>
             </div>
             <div class="mini-links">
-              <a href="/one-day-closer-support.html" data-i18n="support">Support</a>
-              <a href="/one-day-closer-privacy.html" data-i18n="privacy">Privacy</a>
-              <a href="/one-day-closer-terms.html" data-i18n="terms">Terms</a>
+              <a data-localize href="/one-day-closer-support.html" data-i18n="support">Support</a>
+              <a data-localize href="/one-day-closer-privacy.html" data-i18n="privacy">Privacy</a>
+              <a data-localize href="/one-day-closer-terms.html" data-i18n="terms">Terms</a>
             </div>
           </div>
         </article>
@@ -958,8 +971,11 @@
     </footer>
   </div>
 
+  <script src="/assets/i18n/locale.js"></script>
+  <script src="/assets/i18n/studio.js"></script>
   <script>
     const PACKS = {
+      ...GoldmereStudio,
       en: {
         shotLocale: "en",
         navApps: "Apps",
@@ -1048,10 +1064,9 @@
 
     const el = (id) => document.getElementById(id);
 
-    function applyLanguage(lang) {
-      const active = PACKS[lang] ? lang : "en";
+    function applyLanguage(active) {
       const p = PACKS[active];
-      document.documentElement.lang = active;
+      document.querySelector(".nav-links").setAttribute("aria-label", p.navApps);
 
       el("nav-apps").textContent = p.navApps;
       el("nav-story").textContent = p.navStory;
@@ -1106,19 +1121,10 @@
       el("contact-label").textContent = p.contactLabel;
       el("footer-note").textContent = p.footerNote;
 
-      el("lang-select").value = active;
-      const url = new URL(window.location.href);
-      if (active === "en") {
-        url.searchParams.delete("lang");
-      } else {
-        url.searchParams.set("lang", active);
-      }
-      window.history.replaceState({}, "", url);
+      return { title: "Goldmere · " + p.appsTitle, description: p.heroCopy };
     }
 
-    el("lang-select").addEventListener("change", (e) => applyLanguage(e.target.value));
-    const initLang = new URLSearchParams(window.location.search).get("lang");
-    applyLanguage(PACKS[initLang] ? initLang : "en");
+    GoldmereLocale.mount(el("lang-select"), Object.keys(PACKS), applyLanguage);
   </script>
 </body>
 </html>
